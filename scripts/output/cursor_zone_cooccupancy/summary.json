@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "generated": "2026-10-16T01:41:49+00:00",
+  "gate": {
+    "expected_trials": 2608,
+    "expected_rows": 34328,
+    "trials": 2608,
+    "rows": 34328,
+    "status": "ok"
+  },
+  "params": {
+    "zone_px": 100.0,
+    "buffer_ms": 500,
+    "anchor": "mousedown",
+    "dwell_cap_ms": 2000.0,
+    "flavor": "typed",
+    "space": "document"
+  },
+  "time_share": {
+    "zones_0": 0.17082261403589885,
+    "zones_1": 0.7300504848375173,
+    "zones_2plus": 0.09912690112658383,
+    "in_zone_time_that_is_2plus": 0.11954848601102042
+  },
+  "cooccupied_location": {
+    "in_vertical_gap": 0.5623331951997735,
+    "outside_column_x": 0.1813561475402847,
+    "gap_or_outside_column": 0.6417139475672292,
+    "baseline_all_time_in_vertical_gap": 0.1477332959628274
+  },
+  "per_trial_mean_occupied_zones": {
+    "median": 0.9568592830509123,
+    "q1": 0.7610879198459448,
+    "q3": 1.0615562624936599,
+    "n": 2608
+  },
+  "proximity_intervals": {
+    "consecutive_pairs": 16615,
+    "share_overlapping": 0.36009629852542885,
+    "overlap_ms": {
+      "median": 149,
+      "q1": 50.0,
+      "q3": 568.0,
+      "n": 5983
+    },
+    "trials_with_any_overlap": 0.6280674846625767
+  },
+  "layout_document_px": {
+    "neighbour_center_spacing": {
+      "median": 154.44444444444457,
+      "q1": 139.44444444444434,
+      "q3": 215.55555555555543,
+      "n": 31720
+    },
+    "share_spacing_below_2x_zone": 0.6883354350567465,
+    "inter_card_gap": {
+      "median": 37.77777777777783,
+      "q1": 33.33333333333337,
+      "q3": 38.88888888888914,
+      "n": 31720
+    }
+  },
+  "provenance": {
+    "producer_sha256": "d7374080983d9a195cbe825c96fd547a963ade7b9da7fea9a7cef9375fbb630c",
+    "prepare_trial_sha256": "41893c906c37d17d7333ca2daee28a34eba2342650f9cda8c98588a2c9d06e8d",
+    "data_loader_sha256": "2a1d7c51a1919fac1c6c86c476f646ef96800be265688cd57c351cab18b00275",
+    "substrate": {
+      "substrate": "AllSERP v1.1.0 (post card-collision fix)",
+      "branch": "release/allserp-v1.1.0",
+      "substrate_commit": "ab657a63",
+      "typed_maps_content_hash": "2cb789eb8febd234",
+      "hash_method": "sha256 over sorted(data/aoi-typed/p*.json), updating basename bytes then file bytes per file; first 16 hex chars of the digest",
+      "n_trial_maps": 2776,
+      "exclusion_list": "alignment-exclusions.json",
+      "n_excluded": 12,
+      "corpus_trials": 2764,
+      "generated": "2026-08-30",
+      "note": "Consumers pin substrate identity by (branch, substrate_commit, typed_maps_content_hash) and must re-read the exclusion list \u2014 membership changed from the earlier 14-trial list on 2026-08-30 (+p018-b3-t1, net 12)."
+    },
+    "headline_sidecar_sha256": "76641cd296e60b3a9c3be057741f7c5c56646e0b5b1655bfeda63b3e2ea4bb28"
+  }
+}
