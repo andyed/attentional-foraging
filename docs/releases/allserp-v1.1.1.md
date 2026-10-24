@@ -42,3 +42,13 @@ Producers that read the snapshot directly (cell composition and rank) keep all 1
 ## Licence
 
 Code MIT. Derived data CC-BY-4.0. Cite the paper and the AdSERP corpus (`CITATION.cff`).
+
+
+### Analysis correction, 2026-10-24
+
+The CSV assets above are unchanged. Updated registration, carousel composition
+and rank producers are documented in
+[the v4 coordinate audit](../methodology/allserp-v4-coordinate-audit.md).
+Current composition reads the released 1,543-carousel cohort; the historical
+pooled cell-rank endpoints are withdrawn from the paper. The notes above
+describe the release-time state, not the corrected analysis protocol.

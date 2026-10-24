@@ -20,6 +20,7 @@ Regime tag: [LAB, AdSERP, typed_gapfill_cellsplit]
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import os
@@ -30,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "notebooks-v2"))
 from data_loader import load_mouse_events  # noqa: E402
+from allserp_coordinates import Coordinates, sha256
 
 CSV = ROOT / "scripts/output/adserp_aois_by_trial_id_typed_gapfill_cellsplit.csv"
 OUT = ROOT / "scripts/output/cellsplit_click_composition"
@@ -52,7 +54,7 @@ def load_cells_by_trial() -> dict:
     return by_trial
 
 
-def final_click(trial_id: str):
+def final_click(trial_id: str, coordinates):
     md = load_mouse_events(trial_id)
     if not md:
         return None
@@ -62,10 +64,10 @@ def final_click(trial_id: str):
     c = clicks[-1]
     if len(c) < 3:
         return None
-    return float(c[1]), float(c[2])
+    return coordinates.point(float(c[1]), float(c[2]), trial_id)
 
 
-def main() -> None:
+def measure(coordinates):
     cells_by_trial = load_cells_by_trial()
     n_carousels = len(cells_by_trial)
 
@@ -76,7 +78,7 @@ def main() -> None:
     n_modal4_clicks = 0
 
     for tid, cells in cells_by_trial.items():
-        click = final_click(tid)
+        click = final_click(tid, coordinates)
         if click is None:
             continue
         n_with_click += 1
@@ -116,23 +118,48 @@ def main() -> None:
                  "remove the variable-length confound"),
     }
 
-    with open(OUT / "by_cell_index.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["cell_index", "count", "pct"])
-        for i in range(4):
-            w.writerow([i, idx_counts_modal4[i],
-                        round(100 * idx_counts_modal4[i] / max(n_modal4_clicks, 1), 2)])
-    with open(OUT / "by_norm_position.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["norm_bin", "count", "pct"])
-        tot = sum(norm_bins.values())
-        for b in range(5):
-            w.writerow([b, norm_bins[b], round(100 * norm_bins[b] / max(tot, 1), 2)])
-    with open(OUT / "summary.json", "w") as f:
-        json.dump(summary, f, indent=2)
+    return summary, idx_counts_modal4, norm_bins
 
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--space", choices=("screenshot", "document"), default="screenshot")
+    ap.add_argument("--geometry", type=Path, default=ROOT / "scripts/output/allserp_coordinates/geometry.json")
+    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--baseline", type=Path, default=ROOT / "scripts/output/allserp_coordinates/legacy_baselines.json")
+    args = ap.parse_args()
+    baseline = json.loads(args.baseline.read_text())["composition"]
+    legacy, old_counts, old_bins = measure(Coordinates("document"))
+    if legacy != baseline["values"]:
+        raise RuntimeError("Legacy composition reproduction gate failed")
+    coordinates = Coordinates(args.space, args.geometry)
+    summary, counts, bins = measure(coordinates) if args.space == "screenshot" else (legacy, old_counts, old_bins)
+    sizes = Counter(len(cells) for cells in load_cells_by_trial().values())
+    summary["carousel_sizes"] = [dict(n_cells=k, count=v, pct=100*v/summary["n_carousels"])
+                                   for k, v in sorted(sizes.items())]
+    summary["note"] = ("Final clicks inside released dd_top cell boxes, no padding; "
+                       "modal panel fixes four-cell carousels. Descriptive composition, "
+                       "not an independent test of preference or cell-boundary accuracy.")
+    summary["coordinate_provenance"] = coordinates.provenance()
+    summary["regime"] = "[LAB, AdSERP, typed_gapfill_cellsplit, final-click composition]"
+    summary["gate"] = {"status": "ok", "source": os.path.relpath(args.baseline, args.out),
+                       "source_path": "composition.values.leftmost_share_modal4",
+                       "shipped": baseline["values"]["leftmost_share_modal4"],
+                       "reproduced": legacy["leftmost_share_modal4"],
+                       "delta": 0.0, "tolerance": 0.0,
+                       "baseline_sha256": sha256(args.baseline),
+                       "verified_fields": list(legacy)}
+    summary["producer_sha256"] = sha256(__file__)
+    summary["cells_csv_sha256"] = sha256(CSV)
+    args.out.mkdir(parents=True, exist_ok=True)
+    for name, label, values, n in [("by_cell_index.csv", "cell_index", counts, summary["modal4"]["n_clicks"]),
+                                    ("by_norm_position.csv", "norm_bin", bins, sum(bins.values()))]:
+        with (args.out / name).open("w", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n"); writer.writerow([label, "count", "pct"])
+            for i in range(4 if label == "cell_index" else 5):
+                writer.writerow([i, values[i], round(100 * values[i] / max(n, 1), 2)])
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
-    print(f"\nwrote {OUT}/summary.json")
 
 
 if __name__ == "__main__":

@@ -1,64 +1,35 @@
-"""Gaze-cursor coupling validity in the click-deliberation window.
+"""Gaze--click distance diagnostics in an explicit coordinate space.
 
-The AllSERP resource paper claims that gaze and cursor streams are
-spatially registered against the same screenshots. This audit checks
-the claim end-to-end: in the lead-up to the final click, did gaze ever
-land near the click target? If not — if gaze and cursor never co-locate
-even within a generous 1.5 s deliberation window — the data isn't
-spatially registered and downstream models are at risk.
+(A) At-click distance uses the fixation containing the final click time, or
+    the nearest fixation midpoint within one second when none contains it.
+(B) Lead-window minimum distance uses fixation midpoints in the 1.5 seconds
+    before the final click. Gaze and cursor need not move simultaneously.
 
-Two metrics, intentionally
---------------------------
+Both are temporal-coupling diagnostics, not calibration-accuracy estimates.
+250 px is a descriptive threshold, not a visual-angle tolerance. Historic
+'pathological' field names remain only for output compatibility.
 
-(A) **Concurrent at-click distance.** For the fixation that encompasses
-    click_t (or, failing that, the nearest fixation within ±1 s), the
-    Euclidean distance to the click coordinates. This is *not* a
-    coupling-validity metric — gaze leads cursor by ~650 ms on SERPs
-    (Huang/White/Buscher CHI 2012; AdSERP NB11:K1) so by click_t gaze
-    has typically already moved on to the next candidate. We report it
-    only to show that synchrony is not the right question.
-
-(B) **Lead-window minimum distance.** Across all fixations whose
-    midpoint falls in [click_t − 1500 ms, click_t], the minimum
-    Euclidean distance to the click coordinates. This is the
-    spatial-registration check: did gaze EVER look near the click
-    target in the lead-up? If yes, the streams are co-located when it
-    matters; if no, they aren't.
-
-Aggregates
-----------
-
-For each metric:
-- n trials with eligible fixation
-- median distance
-- p25 / p75 / p95
-- pct above pathological threshold T (default 250 px ≈ ~3° visual
-  angle, well past the 0.5–1° GP3 calibration tolerance)
-
-Output
-------
-
-JSON written to scripts/output/allserp/gaze_cursor_coverage.json
-with full provenance via muriel.provenance.
-
-Regime tag: [LAB, AdSERP, allserp-validity-2026-05-10]
+The producer first reproduces every archived document-space aggregate exactly,
+then converts raw document clicks once to screenshot space. Output records
+this gate and the exact geometry and producer hashes.
 """
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "notebooks-v2"))
-sys.path.insert(0, "/Users/andyed/Documents/dev/muriel")  # package root; the ~/.claude/skills/muriel symlink points at the plugin skill dir since 2026-08-07
 
 from data_loader import (  # noqa: E402
     get_trial_ids, load_fixations, load_mouse_events,
 )
-from muriel.provenance import stamp_json  # noqa: E402
+from allserp_coordinates import Coordinates, sha256  # noqa: E402
 
 WINDOW_MS = 1000          # ±W around click_t for metric (A) fallback
 LEAD_WINDOW_MS = 1500     # [click_t − L, click_t] for metric (B)
@@ -129,7 +100,7 @@ def percentiles(arr: np.ndarray) -> dict:
     }
 
 
-def main() -> int:
+def measure(coordinates) -> dict:
     tids = get_trial_ids()
     n_total = len(tids)
     print(f"Auditing {n_total:,} trials", file=sys.stderr)
@@ -155,6 +126,7 @@ def main() -> int:
             continue
         n_with_click += 1
         click_t, click_x, click_y = clicks[-1]
+        click_x, click_y = coordinates.point(click_x, click_y, tid)
         record: dict = {
             "trial_id": tid,
             "click_xy": [click_x, click_y],
@@ -227,49 +199,38 @@ def main() -> int:
         "per_trial": per_trial,
     }
 
-    print("\n────────────────────────────────────────────────────", file=sys.stderr)
-    print("Gaze-cursor spatial-registration validity (AllSERP)", file=sys.stderr)
-    print("────────────────────────────────────────────────────", file=sys.stderr)
-    print(f"  trials                          : {n_total:,}", file=sys.stderr)
-    print(f"  with final click                : {n_with_click:,}", file=sys.stderr)
-    print(f"  no eligible fixation (A)        : {n_no_fixation:,}", file=sys.stderr)
-    print(f"  empty lead window (B)           : {n_lead_window_empty:,}",
-          file=sys.stderr)
-    print()
-    print("  Metric (A) — concurrent at-click distance:", file=sys.stderr)
-    print(f"    n      : {metric_a['n_distances']:,}", file=sys.stderr)
-    print(f"    median : {metric_a['median']:.1f} px", file=sys.stderr)
-    print(f"    IQR    : {metric_a['p25']:.1f} – {metric_a['p75']:.1f} px",
-          file=sys.stderr)
-    print(f"    p95    : {metric_a['p95']:.1f} px", file=sys.stderr)
-    print(f"    > {PATHOLOGICAL_PX} px : {metric_a['n_pathological']} "
-          f"({metric_a['pct_pathological']:.2f}%)", file=sys.stderr)
-    print()
-    print(f"  Metric (B) — lead-window ([click_t − {LEAD_WINDOW_MS} ms, click_t]) "
-          f"min distance:", file=sys.stderr)
-    print(f"    n      : {metric_b['n_distances']:,}", file=sys.stderr)
-    print(f"    median : {metric_b['median']:.1f} px", file=sys.stderr)
-    print(f"    IQR    : {metric_b['p25']:.1f} – {metric_b['p75']:.1f} px",
-          file=sys.stderr)
-    print(f"    p95    : {metric_b['p95']:.1f} px", file=sys.stderr)
-    print(f"    > {PATHOLOGICAL_PX} px : {metric_b['n_pathological']} "
-          f"({metric_b['pct_pathological']:.2f}%)", file=sys.stderr)
+    return summary
 
-    out_path = ROOT / "scripts/output/allserp/gaze_cursor_coverage.json"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    stamp_json(
-        summary, out_path,
-        script=__file__,
-        dataset="AdSERP/data/{fixations,mouse-movement-data}",
-        h_ids=[],
-        nb_k_ids=[],
-        figure_version="allserp-validity",
-        notes=(
-            f"Gaze-cursor spatial coupling validity at click moment. "
-            f"Window ±{WINDOW_MS} ms, pathological > {PATHOLOGICAL_PX} px."
-        ),
-    )
-    print(f"\nWrote {out_path}", file=sys.stderr)
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--space", choices=("screenshot", "document"), default="screenshot")
+    ap.add_argument("--geometry", type=Path, default=ROOT / "scripts/output/allserp_coordinates/geometry.json")
+    ap.add_argument("--out", type=Path, default=ROOT / "scripts/output/allserp/gaze_cursor_coverage.json")
+    ap.add_argument("--baseline", type=Path, default=ROOT / "scripts/output/allserp_coordinates/legacy_baselines.json")
+    args = ap.parse_args()
+    baseline = json.loads(args.baseline.read_text())["registration"]
+    legacy = measure(Coordinates("document"))
+    mismatches = [key for key, value in baseline["values"].items() if legacy.get(key) != value]
+    if mismatches:
+        raise RuntimeError(f"Legacy reproduction gate failed: {mismatches}")
+    coordinates = Coordinates(args.space, args.geometry)
+    summary = measure(coordinates) if args.space == "screenshot" else legacy
+    summary["regime"] = "[LAB, AdSERP, rank-type-N/A, click-lead-window coupling]"
+    summary["coordinate_provenance"] = coordinates.provenance()
+    summary["gate"] = {"status": "ok", "source": os.path.relpath(args.baseline, args.out.parent),
+                       "source_path": "registration.values.metric_b_lead_window_min.median",
+                       "shipped": baseline["values"]["metric_b_lead_window_min"]["median"],
+                       "reproduced": legacy["metric_b_lead_window_min"]["median"],
+                       "delta": 0.0, "tolerance": 0.0,
+                       "verified_fields": list(baseline["values"]),
+                       "baseline_sha256": sha256(args.baseline)}
+    summary["producer_sha256"] = sha256(__file__)
+    summary["interpretation"] = ("Temporal coupling diagnostic, not tracker calibration accuracy. "
+                                 "250 px is a descriptive threshold, not a visual-angle tolerance.")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({k: v for k, v in summary.items() if k != "per_trial"}, indent=2))
     return 0
 
 

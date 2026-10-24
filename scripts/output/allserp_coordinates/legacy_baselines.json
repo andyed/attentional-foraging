@@ -1,0 +1,64 @@
+{
+  "registration": {
+    "source": "scripts/output/allserp/gaze_cursor_coverage.json",
+    "source_sha256": "6919306c809eff9ea8cf5f4cef555fa3d61a366ff7310d448ccfba1ca3b6408d",
+    "values": {
+      "concurrent_window_ms": 1000,
+      "lead_window_ms": 1500,
+      "metric_a_concurrent_at_click": {
+        "median": 506.7533912769365,
+        "n_distances": 2730,
+        "n_pathological": 2356,
+        "p25": 346.7329404383371,
+        "p75": 652.6007327075567,
+        "p95": 865.7261386688346,
+        "pct_pathological": 86.3003663003663
+      },
+      "metric_b_lead_window_min": {
+        "median": 128.77303615350291,
+        "n_distances": 2752,
+        "n_pathological": 489,
+        "p25": 80.42697668622074,
+        "p75": 206.5314659580438,
+        "p95": 446.24290781029583,
+        "pct_pathological": 17.76889534883721
+      },
+      "n_lead_window_empty": 23,
+      "n_trials_total": 2776,
+      "n_trials_with_click": 2775,
+      "n_with_concurrent_fixation": 1058,
+      "n_with_no_eligible_fixation": 45,
+      "n_with_window_fallback": 1672,
+      "pathological_threshold_px": 250,
+      "regime": "[LAB, AdSERP, allserp-validity-2026-05-10]"
+    }
+  },
+  "composition": {
+    "source": "scripts/output/cellsplit_click_composition/summary.json",
+    "source_sha256": "fcf1a437c0afe0a9b2fb972584b842125288c37f72c6181f1710db1d6af48a7a",
+    "values": {
+      "flavor": "typed_gapfill_cellsplit",
+      "n_carousels": 1543,
+      "n_carousels_with_click": 1542,
+      "n_clicks_on_carousel": 235,
+      "carousel_click_rate": 0.1524,
+      "modal4": {
+        "n_clicks": 140,
+        "by_cell_index_pct": {
+          "0": 32.1,
+          "1": 21.4,
+          "2": 22.1,
+          "3": 24.3
+        },
+        "by_cell_index_count": {
+          "0": 45,
+          "1": 30,
+          "2": 31,
+          "3": 34
+        }
+      },
+      "leftmost_share_modal4": 32.1,
+      "note": "clicks restricted to those landing inside a dd_top cell bbox; modal panel fixes 4-cell carousels (61.9% of carousels) to remove the variable-length confound"
+    }
+  }
+}
