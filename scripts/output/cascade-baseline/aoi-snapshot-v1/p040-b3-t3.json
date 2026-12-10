@@ -1,0 +1,266 @@
+{
+  "organic_result": [
+    {
+      "position": 1,
+      "location": {
+        "x": 162,
+        "y": 725
+      },
+      "size": {
+        "height": 479,
+        "width": 586
+      }
+    },
+    {
+      "position": 2,
+      "location": {
+        "x": 162,
+        "y": 1239
+      },
+      "size": {
+        "height": 85,
+        "width": 586
+      }
+    },
+    {
+      "position": 3,
+      "location": {
+        "x": 162,
+        "y": 1355
+      },
+      "size": {
+        "height": 105,
+        "width": 586
+      }
+    },
+    {
+      "position": 4,
+      "location": {
+        "x": 162,
+        "y": 1495
+      },
+      "size": {
+        "height": 101,
+        "width": 586
+      }
+    },
+    {
+      "position": 5,
+      "location": {
+        "x": 162,
+        "y": 1640
+      },
+      "size": {
+        "height": 244,
+        "width": 586
+      }
+    },
+    {
+      "position": 6,
+      "location": {
+        "x": 162,
+        "y": 1924
+      },
+      "size": {
+        "height": 103,
+        "width": 586
+      }
+    },
+    {
+      "position": 7,
+      "location": {
+        "x": 162,
+        "y": 2060
+      },
+      "size": {
+        "height": 85,
+        "width": 586
+      }
+    },
+    {
+      "position": 8,
+      "location": {
+        "x": 162,
+        "y": 2179
+      },
+      "size": {
+        "height": 81,
+        "width": 586
+      }
+    },
+    {
+      "position": 9,
+      "location": {
+        "x": 162,
+        "y": 2295
+      },
+      "size": {
+        "height": 104,
+        "width": 586
+      }
+    },
+    {
+      "position": 10,
+      "location": {
+        "x": 162,
+        "y": 2434
+      },
+      "size": {
+        "height": 82,
+        "width": 586
+      }
+    }
+  ],
+  "widget": [
+    {
+      "position": 1,
+      "location": {
+        "x": 162,
+        "y": 3093
+      },
+      "size": {
+        "height": 93,
+        "width": 586
+      },
+      "reason": "below_widget_y_floor"
+    }
+  ],
+  "native_ad": [
+    {
+      "location": {
+        "x": 162,
+        "y": 486
+      },
+      "size": {
+        "height": 211,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 2547
+      },
+      "size": {
+        "height": 108,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 2682
+      },
+      "size": {
+        "height": 149,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 2858
+      },
+      "size": {
+        "height": 69,
+        "width": 540
+      }
+    }
+  ],
+  "dd_top": [
+    {
+      "location": {
+        "x": 162,
+        "y": 158
+      },
+      "size": {
+        "height": 296,
+        "width": 587
+      }
+    }
+  ],
+  "dd_right": [],
+  "dd_top_cell": [
+    {
+      "position": 1,
+      "location": {
+        "x": 208,
+        "y": 158
+      },
+      "size": {
+        "height": 296,
+        "width": 104
+      }
+    },
+    {
+      "position": 2,
+      "location": {
+        "x": 312,
+        "y": 158
+      },
+      "size": {
+        "height": 296,
+        "width": 80
+      }
+    },
+    {
+      "position": 3,
+      "location": {
+        "x": 392,
+        "y": 158
+      },
+      "size": {
+        "height": 296,
+        "width": 84
+      }
+    },
+    {
+      "position": 4,
+      "location": {
+        "x": 476,
+        "y": 158
+      },
+      "size": {
+        "height": 296,
+        "width": 81
+      }
+    },
+    {
+      "position": 5,
+      "location": {
+        "x": 557,
+        "y": 158
+      },
+      "size": {
+        "height": 296,
+        "width": 80
+      }
+    }
+  ],
+  "dd_right_cell": [],
+  "organic_cell": [],
+  "_meta": {
+    "trial": "p040-b3-t3",
+    "card_count": 16,
+    "organic_count": 10,
+    "widget_count": 1,
+    "widget_y_floor": 3093,
+    "dd_top_cell_count": 5,
+    "dd_right_cell_count": 0,
+    "organic_cell_count": 0,
+    "flags": [
+      "organic_1_suspiciously_tall_h=479"
+    ],
+    "params": {
+      "col_x": 162,
+      "col_w": 586,
+      "row_std_threshold": 3,
+      "gap_merge": 24,
+      "min_card_h": 50,
+      "ad_overlap_threshold": 0.5,
+      "composite_trigger_h": 320,
+      "composite_gap_merge": 12,
+      "composite_min_cell_h": 60
+    }
+  }
+}

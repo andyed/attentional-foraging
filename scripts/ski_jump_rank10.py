@@ -22,7 +22,7 @@ from pathlib import Path
 from collections import defaultdict
 import json
 
-sys.path.insert(0, str(Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "notebooks-v2")))
 from data_loader import (
     get_trial_ids,
     get_trial_meta,
@@ -30,7 +30,7 @@ from data_loader import (
     absolute_to_organic_rank,
 )
 
-OUT = Path("/Users/andyed/Documents/dev/attentional-foraging/scripts/output/ski_jump_rank10")
+OUT = (Path(__file__).resolve().parents[1] / "scripts/output/ski_jump_rank10")
 OUT.mkdir(parents=True, exist_ok=True)
 
 

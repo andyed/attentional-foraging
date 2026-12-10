@@ -42,7 +42,7 @@ from playwright.async_api import async_playwright
 # worktree measure into its own tree instead of writing back into the main
 # checkout's data/aoi-html-geometry.
 ROOT = Path(os.environ.get('AF_ROOT',
-                           '/Users/andyed/Documents/dev/attentional-foraging'))
+                           str(Path(__file__).resolve().parents[1])))
 HTML_TYPES = ROOT / 'data/aoi-html-types'
 SERPS_CACHED = ROOT / 'AdSERP/data/serps-cached'
 SERPS = ROOT / 'AdSERP/data/serps'

@@ -29,7 +29,7 @@ from sklearn.model_selection import LeaveOneGroupOut
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from cursor_arc_prevalence import visit_counts_for_trial  # noqa: E402
 from nb22_revisit_count import count_revisits_per_trial  # noqa: E402

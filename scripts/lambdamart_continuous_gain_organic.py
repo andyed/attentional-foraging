@@ -42,7 +42,7 @@ from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 FEAT = ROOT / 'AdSERP/data/cursor-approach-features-typed.json'
 
 M4 = ['min_dist', 'mean_dist', 'final_dist', 'retreat_dist',

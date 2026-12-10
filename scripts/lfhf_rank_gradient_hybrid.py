@@ -26,7 +26,7 @@ import numpy as np
 from scipy import stats
 from scipy.signal import butter, sosfiltfilt
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'AdSERP/data'
 OUT = ROOT / 'scripts/output/lfhf_rank_gradient_hybrid'
 OUT.mkdir(parents=True, exist_ok=True)

@@ -32,7 +32,7 @@ from scipy import stats
 # Paths
 # ---------------------------------------------------------------------------
 
-REPO = Path("/Users/andyed/Documents/dev/attentional-foraging")
+REPO = Path(__file__).resolve().parents[1]
 LFHF_JSON = REPO / "AdSERP/data/butterworth-lfhf-by-position.json"
 TRAITS_CSV = REPO / "scripts/output/survey_bimodality/per_participant_with_traits.csv"
 SATOPT_SUMMARY = REPO / "scripts/output/ski_jump_satopt/summary.json"

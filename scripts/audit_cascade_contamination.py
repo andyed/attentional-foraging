@@ -28,7 +28,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "notebooks-v2"))
 from data_loader import (  # noqa: E402
     get_trial_meta, load_mouse_events, click_to_position,
@@ -41,7 +41,7 @@ SPACE = resolve_space()
 TYPED_CSV = ROOT / "scripts/output/adserp_aois_by_trial_id_typed.csv"
 AD_DIR = ROOT / "AdSERP/data/ad-boundary-data"
 CURSOR_FEATURES = ROOT / "AdSERP/data/cursor-approach-features-typed.json"
-REPLAY_DIR = Path("/Users/andyed/Documents/dev/approach-retreat/site/replay/trials")
+REPLAY_DIR = (Path(__file__).resolve().parents[1].parent / "approach-retreat" / "site/replay/trials")
 
 REPLAY_TRIALS = {p.stem for p in REPLAY_DIR.glob("*.html")}
 print(f"replay set size: {len(REPLAY_TRIALS)} trials")

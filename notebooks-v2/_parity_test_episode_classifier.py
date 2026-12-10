@@ -7,7 +7,7 @@ is_forward field from classify_fixations. 100% required — any disagreement
 means the episode-level wrapper has drifted from the canonical rule.
 
 Run:
-    /Users/andyed/Documents/dev/attentional-foraging/.venv/bin/python \
+    .venv/bin/python \
         notebooks-v2/_parity_test_episode_classifier.py
 """
 

@@ -57,7 +57,7 @@ sys.path.insert(0, str(ROOT / "notebooks-v2"))
 # ~/.claude/skills/muriel symlink, which since 2026-08-07 points at the
 # plugin skill dir rather than the package root — add the real package root
 # so the import resolves without touching the canonical script.
-sys.path.insert(0, "/Users/andyed/Documents/dev/muriel")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1].parent / "muriel"))
 
 # Canonical feature lists + per-trial ranking metrics — reused verbatim
 # from the Sec. 4.1/4.4 canonical grid script (same imports as

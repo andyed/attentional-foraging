@@ -76,7 +76,7 @@ from reduction_baselines import (  # noqa: E402
 from deferred_dwell_carve import perm_null  # noqa: E402
 
 OUT_DIR = ROOT / 'scripts' / 'output' / 'page_grain_faithfulness'
-LIT_DIR = Path('/Users/andyed/Documents/dev/approach-retreat/docs/references')
+LIT_DIR = (Path(__file__).resolve().parents[1].parent / "approach-retreat" / "docs/references")
 AD_TYPE = 'native_ad'
 
 # Layout priors: what the page showed, independent of any cursor sample. On

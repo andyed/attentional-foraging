@@ -6,7 +6,7 @@ this test enforced the false "gaze is screen-space" contract that caused
 the 2026-04-12 fixation-side coordinate bug.
 
 Run:
-    /Users/andyed/Documents/dev/attentional-foraging/.venv/bin/python \
+    .venv/bin/python \
         notebooks-v2/test_coordinate_invariants.py
 
 Exit code 0 if all invariants hold, 1 otherwise. Prints a clear summary.

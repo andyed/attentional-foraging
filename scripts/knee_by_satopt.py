@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'AdSERP/data'
 TRAITS = ROOT / 'scripts/output/survey_bimodality/per_participant_with_traits.csv'
 OUT = ROOT / 'scripts/output/knee_by_satopt'

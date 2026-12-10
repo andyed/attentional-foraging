@@ -47,7 +47,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'notebooks-v2'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 from data_loader import _RESULT_COL_X_MIN, _RESULT_COL_X_MAX  # noqa: E402

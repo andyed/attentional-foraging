@@ -33,10 +33,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_curve, confusion_matrix
 
-sys.path.insert(0, str(Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "notebooks-v2")))
 from data_loader import load_fixations, load_mouse_events
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 FEATURES = ROOT / "AdSERP/data/cursor-approach-features.json"
 CACHE = ROOT / "scripts/output/approach_threshold_sensitivity/regression_labels_cache.json"
 OUT = ROOT / "scripts/output/followup_peter_leif"

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 SERPS = ROOT / 'AdSERP/data/serps'
 OUT = ROOT / 'scripts/output/aoi-typed'
 OUT.mkdir(parents=True, exist_ok=True)

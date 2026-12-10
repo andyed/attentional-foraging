@@ -22,7 +22,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'scripts/output/figures'
 NA = json.load(open(ROOT / 'scripts/output/next_action_by_position/summary.json'))
 SV = json.load(open(ROOT / 'scripts/output/survey_above_fold/summary.json'))

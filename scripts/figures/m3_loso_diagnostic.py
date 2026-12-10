@@ -22,7 +22,7 @@ from sklearn.model_selection import LeaveOneGroupOut
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path("/Users/andyed/Documents/dev/attentional-foraging")
+REPO = Path(__file__).resolve().parents[2]
 FEAT = REPO / "AdSERP/data/cursor-approach-features-organic.json"
 OUT = REPO / "scripts/output/figures"
 OUT.mkdir(parents=True, exist_ok=True)

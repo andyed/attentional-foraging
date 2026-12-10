@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'AdSERP/data'
 OUT = ROOT / 'scripts/output/knee_vs_click_distribution'
 OUT.mkdir(parents=True, exist_ok=True)
