@@ -12,10 +12,11 @@ transition table. Source for the click-filter paragraph of the AllSERP paper.
 Run:  .venv/bin/python scripts/audit_trial_filter_space.py [--json out.json]
 Tag:  [LAB, AdSERP, typed_gapfill]
 """
+from pathlib import Path
 import sys, json, glob, collections, argparse
-sys.path.insert(0, '/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "notebooks-v2"))
 from data_loader import load_mouse_events, attribute_click_to_typed_gapfill, get_trial_geometry
-AD = '/Users/andyed/Documents/dev/attentional-foraging/AdSERP/data'
+AD = str(Path(__file__).resolve().parents[1] / "AdSERP/data")
 tids = sorted(p.split('/')[-1][:-4] for p in glob.glob(f'{AD}/mouse-movement-data/*.csv'))
 def dd_right_rects(tid):
     """Shipped ad-boundary JSON: {"dd_right": [{"location": {"x","y"}, "size": {"width","height"}}]}, screenshot space."""

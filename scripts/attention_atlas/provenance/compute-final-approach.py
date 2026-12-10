@@ -10,7 +10,7 @@ import os,sys,json,math,bisect,hashlib,datetime,csv
 from collections import Counter,defaultdict
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 import numpy as np
-ROOT=Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT=Path(__file__).resolve().parents[3]
 OUT=Path(__file__).parent/'gaze-cursor-atlas/final-approach'
 OUT.mkdir(exist_ok=True)
 sys.path.insert(0,str(ROOT/'notebooks-v2'))

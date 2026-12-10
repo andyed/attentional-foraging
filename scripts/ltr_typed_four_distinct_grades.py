@@ -49,7 +49,7 @@ from sklearn.preprocessing import StandardScaler
 # loudly if muriel is missing when this script actually runs — an unstamped
 # artifact is not an acceptable degradation.
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 FEAT = ROOT / 'AdSERP/data/cursor-approach-features-typed.json'
 REG_CACHE = ROOT / 'scripts/output/approach_threshold_sensitivity/regression_labels_cache_typed.json'
 OUT = ROOT / 'scripts/output/ltr_typed_four_distinct_grades'

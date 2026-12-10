@@ -44,7 +44,7 @@ from sklearn.preprocessing import StandardScaler
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 LAB_RECORDS = ROOT / "AdSERP/data/cursor-approach-features.json"
 VP_FEATURES = ROOT / "AdSERP/data/viewport-trajectory-features.json"
 REGRESSION_CACHE = ROOT / "scripts/output/approach_threshold_sensitivity/regression_labels_cache.json"

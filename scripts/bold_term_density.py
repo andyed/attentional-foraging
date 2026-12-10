@@ -42,7 +42,7 @@ import numpy as np
 from bs4 import BeautifulSoup
 from scipy.stats import mannwhitneyu, spearmanr
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'notebooks-v2'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 SERPS = ROOT / 'AdSERP/data/serps'

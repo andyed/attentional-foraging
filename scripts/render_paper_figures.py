@@ -21,7 +21,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-OUT_DIR = Path("/Users/andyed/Documents/dev/attentional-foraging/scripts/output/figures")
+OUT_DIR = (Path(__file__).resolve().parents[1] / "scripts/output/figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 INK = "#1a1a2e"

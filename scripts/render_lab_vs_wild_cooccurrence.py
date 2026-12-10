@@ -31,7 +31,7 @@ from matplotlib_venn import venn3, venn3_circles
 # Constants
 # ---------------------------------------------------------------------------
 
-FIG_DIR = Path("/Users/andyed/Documents/dev/attentional-foraging/scripts/output/figures")
+FIG_DIR = (Path(__file__).resolve().parents[1] / "scripts/output/figures")
 LAB_JSON = FIG_DIR / "class_distributions_summary.json"
 WILD_JSON = FIG_DIR / "class_distributions_wild_mode_summary.json"
 

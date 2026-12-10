@@ -30,7 +30,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'AdSERP/data'
 OUT = ROOT / 'scripts/output/lfhf_click_prediction_test'
 OUT.mkdir(parents=True, exist_ok=True)
