@@ -1,0 +1,119 @@
+{
+  "organic_result": [
+    {
+      "position": 1,
+      "location": {
+        "x": 162,
+        "y": 133
+      },
+      "size": {
+        "height": 139,
+        "width": 586
+      }
+    },
+    {
+      "position": 2,
+      "location": {
+        "x": 162,
+        "y": 307
+      },
+      "size": {
+        "height": 121,
+        "width": 586
+      }
+    },
+    {
+      "position": 3,
+      "location": {
+        "x": 162,
+        "y": 472
+      },
+      "size": {
+        "height": 203,
+        "width": 586
+      }
+    },
+    {
+      "position": 4,
+      "location": {
+        "x": 162,
+        "y": 719
+      },
+      "size": {
+        "height": 305,
+        "width": 586
+      }
+    }
+  ],
+  "widget": [],
+  "native_ad": [
+    {
+      "location": {
+        "x": 162,
+        "y": 1056
+      },
+      "size": {
+        "height": 89,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 1171
+      },
+      "size": {
+        "height": 69,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 1267
+      },
+      "size": {
+        "height": 108,
+        "width": 540
+      }
+    }
+  ],
+  "dd_top": [],
+  "dd_right": [
+    {
+      "location": {
+        "x": 802,
+        "y": 158
+      },
+      "size": {
+        "height": 1028,
+        "width": 221
+      }
+    }
+  ],
+  "dd_top_cell": [],
+  "dd_right_cell": [],
+  "organic_cell": [],
+  "_meta": {
+    "trial": "p030-b6-t1",
+    "card_count": 7,
+    "organic_count": 4,
+    "widget_count": 0,
+    "widget_y_floor": null,
+    "dd_top_cell_count": 0,
+    "dd_right_cell_count": 0,
+    "organic_cell_count": 0,
+    "flags": [],
+    "params": {
+      "col_x": 162,
+      "col_w": 586,
+      "row_std_threshold": 3,
+      "gap_merge": 24,
+      "min_card_h": 50,
+      "ad_overlap_threshold": 0.5,
+      "composite_trigger_h": 320,
+      "composite_gap_merge": 12,
+      "composite_min_cell_h": 60
+    }
+  }
+}

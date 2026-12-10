@@ -296,10 +296,17 @@ def rows_typed_cellsplit(trial_id, doc_h, scr_h, uid, batch, trial):
     for r in base:
         _cellsplit_extra_keys(r, "parent", None, 0, r["rank"], r["etype"], True)
 
+    # The cell snapshot covers every trial, so a missing file means the
+    # snapshot directory is absent or incomplete. Returning the parents alone
+    # here once produced a "cell-split" export with no cells and exit 0.
     try:
         aois = load_cell_aois(trial_id, midpoint_split=True)
-    except FileNotFoundError:
-        return base
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(
+            f"{exc}. The typed_gapfill_cellsplit flavour needs the frozen cell "
+            "snapshot in scripts/output/cascade-baseline/aoi-snapshot-v1/ "
+            "(2,776 files). Refusing to write an export without cells."
+        ) from exc
     cells = [a for a in aois if a["role"] == "cell"]
     dd_right_parents = [a for a in aois
                         if a["role"] == "parent" and a["kind"] == "dd_right"]
