@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T19:49:34.496358+00:00",
+  "generated_utc": "2026-12-11T20:05:36.528595+00:00",
   "producer": "scripts/f_width_per_participant.py",
   "regime": "[LAB, AdSERP, absolute-band, legacy pre-2026-05-01] bands; [LAB, AdSERP, typed] slots",
   "viewing_distance_cm": 65.0,
@@ -717,6 +717,286 @@
         "share_negative": 1.0
       }
     }
+  },
+  "by_clicked_slot": {
+    "n_trials_with_attributed_click": 2651,
+    "clicked_slot_counts": {
+      "0": 527,
+      "1": 661,
+      "2": 389,
+      "3": 347,
+      "4": 320,
+      "5": 137,
+      "6": 93,
+      "7": 50,
+      "8": 54,
+      "9": 26,
+      "10": 18,
+      "11": 12,
+      "12": 11,
+      "13": 4,
+      "14": 2
+    },
+    "all": [
+      {
+        "position": 0,
+        "n_trials": 2651,
+        "looked_pct": 95.8883440211241,
+        "fix_per_look": 22.51219512195122,
+        "sd_deg": 4.831292052883091,
+        "breadth_first3_deg_median": 2.4291602380008515
+      },
+      {
+        "position": 1,
+        "n_trials": 2651,
+        "looked_pct": 93.5118823085628,
+        "fix_per_look": 14.393303751512708,
+        "sd_deg": 4.540459014865509,
+        "breadth_first3_deg_median": 2.2610016707652605
+      },
+      {
+        "position": 2,
+        "n_trials": 2651,
+        "looked_pct": 88.15541305167861,
+        "fix_per_look": 11.088147197261446,
+        "sd_deg": 4.482762288622375,
+        "breadth_first3_deg_median": 2.1581343705844693
+      },
+      {
+        "position": 3,
+        "n_trials": 2651,
+        "looked_pct": 78.87589588834402,
+        "fix_per_look": 9.736011477761837,
+        "sd_deg": 4.4245550550436095,
+        "breadth_first3_deg_median": 1.8887822439245916
+      },
+      {
+        "position": 4,
+        "n_trials": 2651,
+        "looked_pct": 68.35156544700114,
+        "fix_per_look": 8.775386313465784,
+        "sd_deg": 4.418843577399227,
+        "breadth_first3_deg_median": 1.7734165194676539
+      },
+      {
+        "position": 5,
+        "n_trials": 2651,
+        "looked_pct": 56.016597510373444,
+        "fix_per_look": 6.817508417508417,
+        "sd_deg": 4.348173945813576,
+        "breadth_first3_deg_median": 1.8092625786163645
+      },
+      {
+        "position": 6,
+        "n_trials": 2651,
+        "looked_pct": 47.189739720860054,
+        "fix_per_look": 6.058353317346123,
+        "sd_deg": 4.482132262156873,
+        "breadth_first3_deg_median": 1.3883552227146727
+      },
+      {
+        "position": 7,
+        "n_trials": 2651,
+        "looked_pct": 40.51301395699736,
+        "fix_per_look": 5.032588454376164,
+        "sd_deg": 4.215308486345952,
+        "breadth_first3_deg_median": 1.4645451588226255
+      }
+    ],
+    "excluding_clicked_slot": [
+      {
+        "position": 0,
+        "n_trials": 2124,
+        "looked_pct": 95.05649717514125,
+        "fix_per_look": 18.241208519068845,
+        "sd_deg": 4.965521454557334,
+        "breadth_first3_deg_median": 2.4423439232702457
+      },
+      {
+        "position": 1,
+        "n_trials": 1990,
+        "looked_pct": 91.4572864321608,
+        "fix_per_look": 11.598901098901099,
+        "sd_deg": 4.860822755179512,
+        "breadth_first3_deg_median": 2.2409386197772374
+      },
+      {
+        "position": 2,
+        "n_trials": 2262,
+        "looked_pct": 86.25110521662246,
+        "fix_per_look": 9.486417221937469,
+        "sd_deg": 4.78051419103114,
+        "breadth_first3_deg_median": 2.1628278318928773
+      },
+      {
+        "position": 3,
+        "n_trials": 2304,
+        "looked_pct": 75.95486111111111,
+        "fix_per_look": 7.898857142857143,
+        "sd_deg": 4.658543893912977,
+        "breadth_first3_deg_median": 1.9395075923508722
+      },
+      {
+        "position": 4,
+        "n_trials": 2331,
+        "looked_pct": 64.04976404976405,
+        "fix_per_look": 7.094440723375754,
+        "sd_deg": 4.611045823054989,
+        "breadth_first3_deg_median": 1.7169998356749554
+      },
+      {
+        "position": 5,
+        "n_trials": 2514,
+        "looked_pct": 53.65950676213206,
+        "fix_per_look": 5.865826538176427,
+        "sd_deg": 4.488138379359949,
+        "breadth_first3_deg_median": 1.8385449771450446
+      },
+      {
+        "position": 6,
+        "n_trials": 2558,
+        "looked_pct": 45.30883502736513,
+        "fix_per_look": 5.33304572907679,
+        "sd_deg": 4.706178263987749,
+        "breadth_first3_deg_median": 1.3847176863908732
+      },
+      {
+        "position": 7,
+        "n_trials": 2601,
+        "looked_pct": 39.36947327950788,
+        "fix_per_look": 4.6357421875,
+        "sd_deg": 4.224455554705193,
+        "breadth_first3_deg_median": 1.4301686031149505
+      }
+    ],
+    "above_click_only": [
+      {
+        "position": 0,
+        "n_trials": 2124,
+        "looked_pct": 95.05649717514125,
+        "fix_per_look": 18.241208519068845,
+        "sd_deg": 4.965521454557334,
+        "breadth_first3_deg_median": 2.4423439232702457
+      },
+      {
+        "position": 1,
+        "n_trials": 1463,
+        "looked_pct": 93.84825700615174,
+        "fix_per_look": 11.39766933721777,
+        "sd_deg": 4.847617422339794,
+        "breadth_first3_deg_median": 2.1885976703295444
+      },
+      {
+        "position": 2,
+        "n_trials": 1074,
+        "looked_pct": 94.78584729981378,
+        "fix_per_look": 9.650294695481335,
+        "sd_deg": 4.848833984116495,
+        "breadth_first3_deg_median": 2.1754050584858127
+      },
+      {
+        "position": 3,
+        "n_trials": 727,
+        "looked_pct": 95.46079779917468,
+        "fix_per_look": 9.239193083573488,
+        "sd_deg": 4.763201195538097,
+        "breadth_first3_deg_median": 2.348717771381504
+      },
+      {
+        "position": 4,
+        "n_trials": 407,
+        "looked_pct": 94.84029484029485,
+        "fix_per_look": 9.694300518134716,
+        "sd_deg": 4.78980651900272,
+        "breadth_first3_deg_median": 1.7657452842951595
+      },
+      {
+        "position": 5,
+        "n_trials": 270,
+        "looked_pct": 95.18518518518519,
+        "fix_per_look": 8.540856031128405,
+        "sd_deg": 5.284318397448274,
+        "breadth_first3_deg_median": 1.8846411811110961
+      },
+      {
+        "position": 6,
+        "n_trials": 177,
+        "looked_pct": 95.48022598870057,
+        "fix_per_look": 7.958579881656805,
+        "sd_deg": 5.753914917456354,
+        "breadth_first3_deg_median": 1.159379105855054
+      },
+      {
+        "position": 7,
+        "n_trials": 127,
+        "looked_pct": 96.06299212598425,
+        "fix_per_look": 6.844262295081967,
+        "sd_deg": 4.847644858364887,
+        "breadth_first3_deg_median": 1.655531973456715
+      }
+    ],
+    "below_click_only": [
+      {
+        "position": 0,
+        "n_trials": 0
+      },
+      {
+        "position": 1,
+        "n_trials": 527,
+        "looked_pct": 84.81973434535104,
+        "fix_per_look": 12.217002237136466,
+        "sd_deg": 4.89611496350503,
+        "breadth_first3_deg_median": 2.4133177249608675
+      },
+      {
+        "position": 2,
+        "n_trials": 1188,
+        "looked_pct": 78.53535353535354,
+        "fix_per_look": 9.307609860664524,
+        "sd_deg": 4.701966408461072,
+        "breadth_first3_deg_median": 2.1597216411126547
+      },
+      {
+        "position": 3,
+        "n_trials": 1577,
+        "looked_pct": 66.96258719086873,
+        "fix_per_look": 7.017992424242424,
+        "sd_deg": 4.553029161307059,
+        "breadth_first3_deg_median": 1.6650992736460997
+      },
+      {
+        "position": 4,
+        "n_trials": 1924,
+        "looked_pct": 57.53638253638254,
+        "fix_per_look": 6.187895212285456,
+        "sd_deg": 4.506654499617055,
+        "breadth_first3_deg_median": 1.6854949699469888
+      },
+      {
+        "position": 5,
+        "n_trials": 2244,
+        "looked_pct": 48.663101604278076,
+        "fix_per_look": 5.236263736263736,
+        "sd_deg": 4.125638841986219,
+        "breadth_first3_deg_median": 1.8035268457361964
+      },
+      {
+        "position": 6,
+        "n_trials": 2381,
+        "looked_pct": 41.57916841663167,
+        "fix_per_look": 4.884848484848485,
+        "sd_deg": 4.350208656298574,
+        "breadth_first3_deg_median": 1.4180185243142605
+      },
+      {
+        "position": 7,
+        "n_trials": 2474,
+        "looked_pct": 36.45917542441391,
+        "fix_per_look": 4.337028824833703,
+        "sd_deg": 4.070598719770143,
+        "breadth_first3_deg_median": 1.3821728775905004
+      }
+    ]
   },
   "heatmap": {
     "figure": "site/explainer/f-heatmap-pooled-vs-per-reader.png",

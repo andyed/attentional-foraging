@@ -42,6 +42,7 @@ from scipy.ndimage import gaussian_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import f_survival_degrees as fs  # noqa: E402
+import data_loader as fs_dl  # noqa: E402  (on sys.path via f_survival_degrees)
 
 OUT = fs.ROOT / 'scripts' / 'output' / 'f_width_per_participant'
 MIN_FIX = 20          # fixations a participant needs at a depth for a width estimate
@@ -203,6 +204,52 @@ def main():
         for k in ('slope_sd_deg_per_position', 'slope_iqr_deg_per_position', 'slope_reach_per_position'):
             print(f"  {k}: {a[k]}")
 
+    # ── split by the clicked slot (full window, typed slots) ───────────────
+    # Is the fall in fixations per look a commit effect (dwell where people
+    # end up choosing)? Clicks attributed with X+Y containment on the
+    # typed_gapfill boxes, whose slot order matches typed_aoi_tops.
+    clicked = {}
+    for tid in sf_used:
+        try:
+            _, _, cl = fs_dl.load_mouse_events(tid, space='screenshot')
+        except Exception:
+            continue
+        xy = fs_dl.get_click_page_xy(cl)
+        a = fs_dl.attribute_click_to_typed_gapfill(xy[0], xy[1], tid) if xy else None
+        if a is not None:
+            clicked[tid] = a[0]
+    looks = defaultdict(list)
+    for tid, pid, p, x in sf_rows:
+        if tid in clicked:
+            looks[(tid, p)].append(x)
+    ctrials = [t for t in sf_used if t in clicked]
+
+    def split(keep):
+        out = []
+        for p in range(fs.N_POS):
+            ts = [t for t in ctrials if keep(clicked[t], p)]
+            L = [looks[(t, p)] for t in ts if (t, p) in looks]
+            if not ts or not L:
+                out.append({'position': p, 'n_trials': len(ts)})
+                continue
+            d = to_deg(np.concatenate([np.array(v) for v in L]))
+            b3 = [float(np.ptp(to_deg(np.array(v[:3])))) for v in L if len(v) >= 3]
+            out.append({'position': p, 'n_trials': len(ts), 'looked_pct': 100 * len(L) / len(ts),
+                        'fix_per_look': float(np.mean([len(v) for v in L])), 'sd_deg': float(d.std()),
+                        'breadth_first3_deg_median': float(np.median(b3)) if b3 else None})
+        return out
+    by_click = {
+        'n_trials_with_attributed_click': len(ctrials),
+        'clicked_slot_counts': {str(k): v for k, v in sorted(
+            defaultdict(int, {p: sum(1 for c in clicked.values() if c == p) for p in set(clicked.values())}).items())},
+        'all': split(lambda c, p: True),
+        'excluding_clicked_slot': split(lambda c, p: c != p),
+        'above_click_only': split(lambda c, p: c > p),
+        'below_click_only': split(lambda c, p: c < p),
+    }
+    for k in ('all', 'excluding_clicked_slot', 'above_click_only'):
+        print(k, [(r['position'], round(r.get('fix_per_look', float('nan')), 2)) for r in by_click[k]])
+
     # ── heatmap: pooled vs per reaching trial ──────────────────────────────
     lim = float(to_deg(fs.SCREEN_W))
     n_rows = (Y_HI - Y_LO) // ROW_PX
@@ -266,7 +313,7 @@ def main():
         'producer': 'scripts/f_width_per_participant.py',
         'regime': '[LAB, AdSERP, absolute-band, legacy pre-2026-05-01] bands; [LAB, AdSERP, typed] slots',
         'viewing_distance_cm': D, 'min_fix_per_depth': MIN_FIX, 'min_depths_for_slope': MIN_DEPTHS,
-        'n_boot': N_BOOT, 'gate': gate, 'analysis': analysis,
+        'n_boot': N_BOOT, 'gate': gate, 'analysis': analysis, 'by_clicked_slot': by_click,
         'heatmap': {'figure': str(heat_path.relative_to(fs.ROOT)), 'row_px': ROW_PX,
                     'y_range_px': [Y_LO, Y_HI], 'n_trials': len(trials),
                     'reach_pct_by_row': (100 * reach_rows / len(trials)).tolist(),
