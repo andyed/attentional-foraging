@@ -1,0 +1,84 @@
+{
+  "generated_utc": "2026-12-11T19:53:04.051947+00:00",
+  "producer": "scripts/f_recipe_heatmaps.py",
+  "regime": "[LAB, AdSERP], page coordinates, rank-type N/A (no AOI attribution)",
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "metric": "n_trials",
+        "shipped": 2768,
+        "recomputed": 2768
+      },
+      {
+        "metric": "band0_std_deg",
+        "shipped": 4.868222897933403,
+        "recomputed": 4.868222897933403
+      }
+    ],
+    "shipped_source": "scripts/output/f_survival_degrees/summary.json"
+  },
+  "n_trials": 2768,
+  "cell_px": 10,
+  "sigma_cells": 4.3,
+  "visibility_floor": 0.05,
+  "panels": [
+    {
+      "panel": "A. Every fixation",
+      "fix_lo": 1,
+      "fix_hi": null,
+      "n_fixations": 208667
+    },
+    {
+      "panel": "B. First 20 fixations",
+      "fix_lo": 1,
+      "fix_hi": 20,
+      "n_fixations": 54215
+    },
+    {
+      "panel": "C. First 5 fixations",
+      "fix_lo": 1,
+      "fix_hi": 5,
+      "n_fixations": 13801
+    },
+    {
+      "panel": "D. Fixations 6\u201320",
+      "fix_lo": 6,
+      "fix_hi": 20,
+      "n_fixations": 40414
+    }
+  ],
+  "arrival_path": [
+    {
+      "fixation": 1,
+      "median_x_px": 571.0,
+      "median_y_px": 173.0,
+      "share_within_60px_of_centre_x": 0.398121387283237
+    },
+    {
+      "fixation": 2,
+      "median_x_px": 506.0,
+      "median_y_px": 240.0,
+      "share_within_60px_of_centre_x": 0.217485549132948
+    },
+    {
+      "fixation": 3,
+      "median_x_px": 427.0,
+      "median_y_px": 261.0,
+      "share_within_60px_of_centre_x": 0.1036849710982659
+    },
+    {
+      "fixation": 4,
+      "median_x_px": 323.0,
+      "median_y_px": 263.0,
+      "share_within_60px_of_centre_x": 0.054190751445086706
+    },
+    {
+      "fixation": 5,
+      "median_x_px": 286.0,
+      "median_y_px": 270.5,
+      "share_within_60px_of_centre_x": 0.05166184971098266
+    }
+  ],
+  "figure": "site/explainer/f-recipe-heatmaps.png"
+}
