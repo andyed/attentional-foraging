@@ -165,3 +165,14 @@ the venue where the correction matters most.
 - Mediative 2014 coverage: https://searchengineland.com/new-google-eye-tracking-study-shows-downfall-golden-triangle-205274
 - Dumais et al. 2010: https://www.microsoft.com/en-us/research/publication/individual-differences-in-gaze-patterns-for-web-search/
 - Citation counts and contexts: Semantic Scholar paper b50c385d3fb9dd1d1d5e63d3d218da37dbf56b57, pulled 2026-12-11.
+
+## Per-paper notes on citing uses (added 2026-12-11)
+
+How recent papers use the F, one note each, read in full:
+`welsh2025-newshomepages.md` (labels), `jiang2025-deepnews-workflow.md` (LLM system),
+`mostafa2026-runagent-superbrowser.md` (agent, citation drift),
+`fraccaro2018-patient-portal-lab-results.md` (clinical advice),
+`gaspar2018-intrs-recommended-items.md` (stated assumption),
+`usman2018-hospital-website-template.md`, `zheng2026-meituan-ui-coupons.md`,
+`sherburn2026-volcanic-bulletins.md`, `pole2020-slideware-design.md`.
+Counts and the harm argument: `~/Documents/dev/f-pattern-paper/lit/citation-uses.md`.
