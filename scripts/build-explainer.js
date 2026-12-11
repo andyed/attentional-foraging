@@ -12,7 +12,7 @@ const path = require('path');
 const { convert } = require(path.join(__dirname, '..', '..', 'marginalia', 'marginalia-md.js'));
 
 const ROOT = path.join(__dirname, '..');
-const DRAFT = path.join(ROOT, 'docs', 'drafts', 'osec-explainer.md');
+const DRAFT = path.join(ROOT, 'docs', 'drafts', 'f-explainer.md');
 const OUT_DIR = path.join(ROOT, 'site', 'explainer');
 const OUT = path.join(OUT_DIR, 'index.html');
 

@@ -28,7 +28,7 @@ headline framing in the September 14 worklist below.
       CBCM contradict); `foraging-constructs.md` "Survey / evaluate phases"
       row; `findings-result-evaluation-states.md` "foveal and serial" and "the
       survey phase"; the public OSEC explainer (`scripts/build-explainer.js`
-      renders `docs/drafts/osec-explainer.md`); the site title "Cursor Plots —
+      renders `docs/drafts/f-explainer.md`, renamed from osec-explainer.md and rewritten 2026-12-11 without OSEC stages; not yet deployed); the site title "Cursor Plots —
       Attentional Foraging on AdSERP". CITATION.cff and the pyproject
       description were updated in the audit.
 - [ ] Separate initial layout orientation from the observed contraction of
