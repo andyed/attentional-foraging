@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T20:56:40.942770+00:00",
+  "generated_utc": "2026-12-11T21:28:05.890532+00:00",
   "producer": "scripts/attention_by_rank.py",
   "regime": "[LAB, AdSERP, typed_gapfill]; gate [LAB, AdSERP, typed]",
   "gate": {
@@ -2983,6 +2983,190 @@
         }
       }
     ]
+  },
+  "forward_scan": {
+    "n_trials": 2756,
+    "by_slot": [
+      {
+        "slot": 0,
+        "forward_reach_pct": 86.8287373004354,
+        "any_first_visit_pct": 97.85921625544267,
+        "late_first_visit_pct": 11.030478955007258,
+        "fixations_mean": 5.079816130380276,
+        "fixations_median": 3.0,
+        "dwell_ms_median": 540.0,
+        "mean_fix_ms_median": 181.0,
+        "breadth3_deg_median": 4.157675299663099,
+        "share_with_3plus_fix": 0.583786042624321
+      },
+      {
+        "slot": 1,
+        "forward_reach_pct": 76.2699564586357,
+        "any_first_visit_pct": 91.61828737300435,
+        "late_first_visit_pct": 15.34833091436865,
+        "fixations_mean": 2.9429115128449097,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 401.5,
+        "mean_fix_ms_median": 207.0,
+        "breadth3_deg_median": 1.7510468673290545,
+        "share_with_3plus_fix": 0.384395813510942
+      },
+      {
+        "slot": 2,
+        "forward_reach_pct": 71.08127721335269,
+        "any_first_visit_pct": 85.48621190130623,
+        "late_first_visit_pct": 14.404934687953556,
+        "fixations_mean": 3.0551301684532923,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 448.0,
+        "mean_fix_ms_median": 221.0,
+        "breadth3_deg_median": 1.4931880195241285,
+        "share_with_3plus_fix": 0.3716181725370087
+      },
+      {
+        "slot": 3,
+        "forward_reach_pct": 64.5500725689405,
+        "any_first_visit_pct": 76.45137880986938,
+        "late_first_visit_pct": 11.901306240928882,
+        "fixations_mean": 2.90893760539629,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 435.0,
+        "mean_fix_ms_median": 222.16666666666666,
+        "breadth3_deg_median": 1.3220174001744214,
+        "share_with_3plus_fix": 0.36930860033726814
+      },
+      {
+        "slot": 4,
+        "forward_reach_pct": 58.853410740203195,
+        "any_first_visit_pct": 66.65457184325109,
+        "late_first_visit_pct": 7.801161103047895,
+        "fixations_mean": 2.9494451294697903,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 461.0,
+        "mean_fix_ms_median": 227.0,
+        "breadth3_deg_median": 1.3830488449119809,
+        "share_with_3plus_fix": 0.36066584463625156
+      },
+      {
+        "slot": 5,
+        "forward_reach_pct": 46.698113207547166,
+        "any_first_visit_pct": 54.5355587808418,
+        "late_first_visit_pct": 7.83744557329463,
+        "fixations_mean": 2.602952602952603,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 434.0,
+        "mean_fix_ms_median": 220.5,
+        "breadth3_deg_median": 1.233876512627611,
+        "share_with_3plus_fix": 0.32400932400932403
+      },
+      {
+        "slot": 6,
+        "forward_reach_pct": 38.64296081277213,
+        "any_first_visit_pct": 46.081277213352685,
+        "late_first_visit_pct": 7.438316400580551,
+        "fixations_mean": 2.654460093896714,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 433.0,
+        "mean_fix_ms_median": 223.33333333333334,
+        "breadth3_deg_median": 1.1577082904061848,
+        "share_with_3plus_fix": 0.3323943661971831
+      },
+      {
+        "slot": 7,
+        "forward_reach_pct": 34.0711175616836,
+        "any_first_visit_pct": 40.05805515239477,
+        "late_first_visit_pct": 5.986937590711175,
+        "fixations_mean": 2.3386581469648564,
+        "fixations_median": 2.0,
+        "dwell_ms_median": 394.0,
+        "mean_fix_ms_median": 221.0,
+        "breadth3_deg_median": 1.2713846259725479,
+        "share_with_3plus_fix": 0.28008519701810436
+      }
+    ],
+    "models_slots_1_7": {
+      "log_dwell_slots1_7": {
+        "formula": "np.log(dwell_ms) ~ slot + C(pid)",
+        "n": 10753,
+        "r2": 0.10270322535110987,
+        "slot_b": -0.0017437888682692703,
+        "slot_ci95": [
+          -0.016415405016747573,
+          0.012927827280209032
+        ],
+        "terms": {
+          "Intercept": [
+            6.276149973035465,
+            0.027271029746465315
+          ],
+          "slot": [
+            -0.0017437888682692703,
+            0.007485518443101175
+          ]
+        }
+      },
+      "log_fixations_slots1_7": {
+        "formula": "np.log(fixations) ~ slot + C(pid)",
+        "n": 10753,
+        "r2": 0.04640106315894399,
+        "slot_b": -0.018471988735503604,
+        "slot_ci95": [
+          -0.028486439566830585,
+          -0.008457537904176622
+        ],
+        "terms": {
+          "Intercept": [
+            0.8886426059149843,
+            0.0186144718994592
+          ],
+          "slot": [
+            -0.018471988735503604,
+            0.005109413689452542
+          ]
+        }
+      },
+      "log_mean_fix_ms_slots1_7": {
+        "formula": "np.log(mean_fix_ms) ~ slot + C(pid)",
+        "n": 10753,
+        "r2": 0.1747199835450246,
+        "slot_b": 0.016728199867234315,
+        "slot_ci95": [
+          0.008321716907016191,
+          0.02513468282745244
+        ],
+        "terms": {
+          "Intercept": [
+            5.38750736712048,
+            0.015625643729441602
+          ],
+          "slot": [
+            0.016728199867234315,
+            0.004289021918478635
+          ]
+        }
+      },
+      "breadth3_deg_slots1_7": {
+        "formula": "breadth3_deg ~ slot + C(pid)",
+        "n": 3812,
+        "r2": 0.12459837945681973,
+        "slot_b": -0.0893253826513642,
+        "slot_ci95": [
+          -0.13137988655684085,
+          -0.04727087874588754
+        ],
+        "terms": {
+          "Intercept": [
+            3.8186812699283514,
+            0.06996645503354745
+          ],
+          "slot": [
+            -0.0893253826513642,
+            0.021456379543610536
+          ]
+        }
+      }
+    },
+    "definition": "first visit entered below every result entered so far in the trial"
   },
   "notes": [
     "fixation 1 dropped (under way before page appearance, NB39 K3)",

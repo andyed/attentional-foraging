@@ -74,3 +74,33 @@ difficulty ≈ 0; trial length +0.75.
   in box heights and ads, and should be read as a pair.
 - Looked is a linear probability model.
 - One task (forced-choice product search), one lab.
+
+## Forward scan only (added 2026-12-11)
+
+A result's first visit counts as forward when it is entered below every result
+entered so far in the trial (positions beyond 7 also move that frontier).
+2,756 trials.
+
+| slot | reached by forward scan | first visited at all | first visited late (after something below) | fixations, mean (median) | dwell ms (median) | fixation ms | breadth, first 3 (°) | looks with ≥ 3 fixations |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 86.8 % | 97.9 % | 11.0 % | 5.08 (3) | 540 | 181 | 4.16 | 58 % |
+| 1 | 76.3 % | 91.6 % | 15.3 % | 2.94 (2) | 402 | 207 | 1.75 | 38 % |
+| 2 | 71.1 % | 85.5 % | 14.4 % | 3.06 (2) | 448 | 221 | 1.49 | 37 % |
+| 3 | 64.6 % | 76.5 % | 11.9 % | 2.91 (2) | 435 | 222 | 1.32 | 37 % |
+| 4 | 58.9 % | 66.7 % | 7.8 % | 2.95 (2) | 461 | 227 | 1.38 | 36 % |
+| 5 | 46.7 % | 54.5 % | 7.8 % | 2.60 (2) | 434 | 221 | 1.23 | 32 % |
+| 6 | 38.6 % | 46.1 % | 7.4 % | 2.65 (2) | 433 | 223 | 1.16 | 33 % |
+| 7 | 34.1 % | 40.1 % | 6.0 % | 2.34 (2) | 394 | 221 | 1.27 | 28 % |
+
+Within participant, slots 1–7 (participant fixed effects, clustered 95 % CI),
+per slot: dwell −0.2 % [−1.6, +1.3]; fixations −1.8 % [−2.8, −0.9]; fixation
+duration +1.7 % [+0.8, +2.5]; breadth of the first 3 fixations −0.09° [−0.13,
+−0.05] (n = 3,812 looks with ≥ 3 fixations, about a third).
+
+Reading: in the forward scan, each newly reached result from slot 1 down gets
+one look of about 0.4–0.46 s, and its length does not change with rank. What
+changes is whether the forward scan gets there (76 % → 34 %). Slot 0 differs:
+it holds the arrival and, in 77 % of trials, the ad block. The rank decline in
+the all-gaze measures comes from returns, which go mostly to the top results.
+Forward-only is a filter on the scan, not a full account of attention: returns
+are most of the fixations on the top slots and most of what an F heatmap shows.

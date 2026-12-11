@@ -195,6 +195,58 @@ def fit(formula, data, slot_term='slot'):
             'terms': {k: [float(m.params[k]), float(m.bse[k])] for k in m.params.index if not k.startswith('C(pid)')}}
 
 
+def forward_scan():
+    """Forward-scan first visits: a result's first visit counts as forward when it
+    is entered below every result entered so far in the trial (all positions,
+    not only 0-7, set the frontier). Returns (n_trials, rows)."""
+    out, n = [], 0
+    for tid in dl.get_trial_ids():
+        fixes = dl.load_fixations(tid)
+        if not fixes or len(fixes) < 6:
+            continue
+        cards = dl.load_typed_gapfill_aois(tid)
+        if not cards or not any(0 <= c.get('position', -1) < N_SLOT and c.get('y') is not None for c in cards):
+            continue
+        allc = [c for c in cards if c.get('x') is not None and c.get('y') is not None]
+
+        def where(f):
+            best, area = None, float('inf')
+            for c in allc:
+                if c['x'] <= f['x'] <= c['x'] + c['width'] and c['y'] <= f['y'] <= c['y'] + c['height']:
+                    a = max(1.0, c['width'] * c['height'])
+                    if a < area:
+                        best, area = c, a
+            return best['position'] if best is not None and best.get('position', -1) >= 0 else None
+
+        n += 1
+        runs, cur, run = [], None, []
+        for f in fixes[1:]:
+            p = where(f)
+            if p is None:
+                if run:
+                    runs.append((cur, run))
+                run, cur = [], None
+            elif p != cur:
+                if run:
+                    runs.append((cur, run))
+                cur, run = p, [f]
+            else:
+                run.append(f)
+        if run:
+            runs.append((cur, run))
+        visited, frontier = set(), -1
+        for p, r in runs:
+            if p not in visited and p < N_SLOT:
+                fwd = p > frontier
+                out.append({'trial': tid, 'pid': tid.split('-')[0], 'slot': p, 'forward': int(fwd),
+                            'fixations': len(r), 'dwell_ms': float(sum(f['d'] for f in r)),
+                            'mean_fix_ms': float(np.mean([f['d'] for f in r])),
+                            'breadth3_deg': float(np.ptp(deg([f['x'] for f in r[:3]]))) if len(r) >= 3 else np.nan})
+            visited.add(p)
+            frontier = max(frontier, p)
+    return n, pd.DataFrame(out)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     g = gate(fs.load_trials())
@@ -241,6 +293,31 @@ def main():
         models[name] = res
         print(name, [(r['step'][:22], round(r['slot_b'], 4), round(r['r2'], 3)) for r in res])
 
+    # ── forward scan ───────────────────────────────────────────────────────
+    n_fw, fw = forward_scan()
+    F = fw[fw.forward == 1]
+    fwd_by_slot = []
+    for p in range(N_SLOT):
+        q, a_ = F[F.slot == p], fw[fw.slot == p]
+        fwd_by_slot.append({'slot': p, 'forward_reach_pct': 100 * len(q) / n_fw,
+                            'any_first_visit_pct': 100 * len(a_) / n_fw,
+                            'late_first_visit_pct': 100 * (len(a_) - len(q)) / n_fw,
+                            'fixations_mean': float(q.fixations.mean()), 'fixations_median': float(q.fixations.median()),
+                            'dwell_ms_median': float(q.dwell_ms.median()), 'mean_fix_ms_median': float(q.mean_fix_ms.median()),
+                            'breadth3_deg_median': float(q.breadth3_deg.median()),
+                            'share_with_3plus_fix': float((q.fixations >= 3).mean())})
+    F17 = F[F.slot >= 1]   # slot 0 carries the arrival and the ad block
+    fwd_models = {
+        'log_dwell_slots1_7': fit('np.log(dwell_ms) ~ slot + C(pid)', F17),
+        'log_fixations_slots1_7': fit('np.log(fixations) ~ slot + C(pid)', F17),
+        'log_mean_fix_ms_slots1_7': fit('np.log(mean_fix_ms) ~ slot + C(pid)', F17),
+        'breadth3_deg_slots1_7': fit('breadth3_deg ~ slot + C(pid)', F17.dropna(subset=['breadth3_deg'])),
+    }
+    for k, m in fwd_models.items():
+        print('forward', k, round(m['slot_b'], 4), [round(x, 4) for x in m['slot_ci95']], m['n'])
+    for r in fwd_by_slot:
+        print('forward', {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
+
     corr = known[['slot', 'top_px', 'height_px', 'visible_at_load']].corr().round(3).to_dict()
     summary = {
         'generated_utc': datetime.now(timezone.utc).isoformat(),
@@ -249,6 +326,8 @@ def main():
         'gate': g, 'fold_px': FOLD_PX, 'n_rows': int(len(df)), 'n_trials': int(df.trial.nunique()),
         'n_rows_modelled_click_known': int(len(known)),
         'by_slot': desc, 'predictor_correlations': corr, 'models': models,
+        'forward_scan': {'n_trials': n_fw, 'by_slot': fwd_by_slot, 'models_slots_1_7': fwd_models,
+                         'definition': 'first visit entered below every result entered so far in the trial'},
         'notes': ['fixation 1 dropped (under way before page appearance, NB39 K3)',
                   'log outcomes: slot_b is a log change per slot; exp(b)-1 is the proportional change',
                   'looked is a linear probability model',
