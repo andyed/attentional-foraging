@@ -104,3 +104,20 @@ it holds the arrival and, in 77 % of trials, the ad block. The rank decline in
 the all-gaze measures comes from returns, which go mostly to the top results.
 Forward-only is a filter on the scan, not a full account of attention: returns
 are most of the fixations on the top slots and most of what an F heatmap shows.
+
+### Where the first look lands (organic results only; scratch, not yet in the producer)
+
+Forward first visits to organic boxes (box 13.6° wide at 65 cm). Fixation
+position inside the box:
+
+| slot | looks | box height px | x from box left, median [IQR] (°) | y from box top, median px | fixations in top 25 px | rightmost x reached, median (°) |
+|---|---|---|---|---|---|---|
+| 1 | 1,243 | 152 | 3.2 [1.9, 6.6] | 49 | 25 % | 4.9 |
+| 3 | 1,456 | 134 | 2.9 [1.8, 5.7] | 48 | 25 % | 3.5 |
+| 5 | 1,189 | 131 | 2.6 [1.7, 4.7] | 48 | 26 % | 3.0 |
+| 7 | 845 | 118 | 2.6 [1.7, 4.3] | 47 | 26 % | 2.8 |
+
+So "the same first look" holds for time and fixation count only. The look sits
+in the left fifth of the result at every rank, and how far right it gets
+shrinks from about 5° to about 3°. It is a glance at the start of the result's
+lines, not a read of them, at every rank.
