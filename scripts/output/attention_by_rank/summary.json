@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T21:28:05.890532+00:00",
+  "generated_utc": "2026-12-11T22:48:07.182560+00:00",
   "producer": "scripts/attention_by_rank.py",
   "regime": "[LAB, AdSERP, typed_gapfill]; gate [LAB, AdSERP, typed]",
   "gate": {
@@ -3167,6 +3167,229 @@
       }
     },
     "definition": "first visit entered below every result entered so far in the trial"
+  },
+  "first_look_detail": {
+    "by_slot": [
+      {
+        "slot": 0,
+        "n_looks": 374,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 4.840347187109121,
+        "x_from_box_left_deg_iqr": [
+          2.2805481939264127,
+          8.936025576201454
+        ],
+        "y_from_box_top_px_median": 72.0,
+        "share_fix_top_25px": 0.13812154696132597,
+        "rightmost_reach_deg_median": 9.680694374218241
+      },
+      {
+        "slot": 1,
+        "n_looks": 1243,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 3.1648423915713484,
+        "x_from_box_left_deg_iqr": [
+          1.8616719950419696,
+          6.632206482337017
+        ],
+        "y_from_box_top_px_median": 49.0,
+        "share_fix_top_25px": 0.25371630133534895,
+        "rightmost_reach_deg_median": 4.910159886923195
+      },
+      {
+        "slot": 2,
+        "n_looks": 1423,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 3.0019460920051757,
+        "x_from_box_left_deg_iqr": [
+          1.8616719950419696,
+          5.771183184630106
+        ],
+        "y_from_box_top_px_median": 49.0,
+        "share_fix_top_25px": 0.24374204497242258,
+        "rightmost_reach_deg_median": 4.002594789340234
+      },
+      {
+        "slot": 3,
+        "n_looks": 1456,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 2.862320692377028,
+        "x_from_box_left_deg_iqr": [
+          1.8151301951659202,
+          5.654828684939982
+        ],
+        "y_from_box_top_px_median": 48.0,
+        "share_fix_top_25px": 0.24585085195839787,
+        "rightmost_reach_deg_median": 3.455728640796656
+      },
+      {
+        "slot": 4,
+        "n_looks": 1496,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 2.676153492872831,
+        "x_from_box_left_deg_iqr": [
+          1.768588395289871,
+          5.096327086427392
+        ],
+        "y_from_box_top_px_median": 48.0,
+        "share_fix_top_25px": 0.2470298139430621,
+        "rightmost_reach_deg_median": 3.2230196414164096
+      },
+      {
+        "slot": 5,
+        "n_looks": 1189,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 2.583069893120733,
+        "x_from_box_left_deg_iqr": [
+          1.7220465954138218,
+          4.7007217874809735
+        ],
+        "y_from_box_top_px_median": 48.0,
+        "share_fix_top_25px": 0.25531240088804313,
+        "rightmost_reach_deg_median": 2.9786751920671515
+      },
+      {
+        "slot": 6,
+        "n_looks": 973,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 2.583069893120733,
+        "x_from_box_left_deg_iqr": [
+          1.7220465954138218,
+          4.805440837202084
+        ],
+        "y_from_box_top_px_median": 53.0,
+        "share_fix_top_25px": 0.24019794442329653,
+        "rightmost_reach_deg_median": 2.862320692377028
+      },
+      {
+        "slot": 7,
+        "n_looks": 845,
+        "box_width_deg_median": 13.636747363682428,
+        "x_from_box_left_deg_median": 2.583069893120733,
+        "x_from_box_left_deg_iqr": [
+          1.7162288704293156,
+          4.305116488534555
+        ],
+        "y_from_box_top_px_median": 47.0,
+        "share_fix_top_25px": 0.2648870636550308,
+        "rightmost_reach_deg_median": 2.815778892500979
+      }
+    ],
+    "models": {
+      "reach_deg": {
+        "order": {
+          "between_trials_pid_fe": [
+            -0.7172104267950635,
+            -0.9307888741824057,
+            -0.5036319794077213
+          ],
+          "within_trial": [
+            -0.8846001715045402,
+            -1.2174024487140551,
+            -0.5517978942950253
+          ]
+        },
+        "after_choice": {
+          "between_trials_pid_fe": [
+            -0.16585149210510253,
+            -0.39874247744876007,
+            0.06703949323855501
+          ],
+          "within_trial": [
+            0.06444363728973902,
+            -0.36567207509950156,
+            0.4945593496789796
+          ]
+        },
+        "n_rows": 6723,
+        "n_rows_within": 6192
+      },
+      "log_nfix": {
+        "order": {
+          "between_trials_pid_fe": [
+            0.09789692401312249,
+            0.07073637122447662,
+            0.12505747680176835
+          ],
+          "within_trial": [
+            0.12762010183640796,
+            0.08882805775904049,
+            0.16641214591377543
+          ]
+        },
+        "after_choice": {
+          "between_trials_pid_fe": [
+            -0.08001330628843982,
+            -0.13099884695701308,
+            -0.029027765619866565
+          ],
+          "within_trial": [
+            -0.111696119247873,
+            -0.20594427201154963,
+            -0.01744796648419636
+          ]
+        },
+        "n_rows": 6723,
+        "n_rows_within": 6192
+      },
+      "log_dwell": {
+        "order": {
+          "between_trials_pid_fe": [
+            0.16928136215254305,
+            0.11600483958583442,
+            0.2225578847192517
+          ],
+          "within_trial": [
+            0.2055100416685031,
+            0.1335844083632502,
+            0.277435674973756
+          ]
+        },
+        "after_choice": {
+          "between_trials_pid_fe": [
+            -0.05182757148643587,
+            -0.11626669311723854,
+            0.01261155014436681
+          ],
+          "within_trial": [
+            -0.07635475568127122,
+            -0.1919753206361521,
+            0.039265809273609675
+          ]
+        },
+        "n_rows": 6723,
+        "n_rows_within": 6192
+      },
+      "log_fixms": {
+        "order": {
+          "between_trials_pid_fe": [
+            0.07138443813942065,
+            0.034128457362505506,
+            0.1086404189163358
+          ],
+          "within_trial": [
+            0.07788993983209512,
+            0.029462285936207075,
+            0.12631759372798318
+          ]
+        },
+        "after_choice": {
+          "between_trials_pid_fe": [
+            0.028185734802003995,
+            -0.0015115644238375692,
+            0.05788303402784556
+          ],
+          "within_trial": [
+            0.035341363566601766,
+            -0.018448773851266927,
+            0.08913150098447045
+          ]
+        },
+        "n_rows": 6723,
+        "n_rows_within": 6192
+      }
+    },
+    "definition": "forward first visit to an organic box; model rows exclude the clicked result and slot 0; order = results already entered; after_choice = clicked result already visited; within_trial = outcome and predictors demeaned by trial"
   },
   "notes": [
     "fixation 1 dropped (under way before page appearance, NB39 K3)",

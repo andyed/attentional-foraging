@@ -247,6 +247,106 @@ def forward_scan():
     return n, pd.DataFrame(out)
 
 
+def first_look_detail():
+    """Forward first visits to ORGANIC results: where the look lands inside the box,
+    how far right it reaches, and whether it changes with the number of results
+    already entered (order) and with having already seen the result later clicked.
+    Clicked results are excluded from the model rows. Degrees at 65 cm."""
+    PXD = 1.0 / np.degrees(np.arctan(fs.PITCH_CM / D_CM))
+    land, model = defaultdict(lambda: defaultdict(list)), []
+    for tid in dl.get_trial_ids():
+        fixes = dl.load_fixations(tid)
+        if not fixes or len(fixes) < 6:
+            continue
+        cards = dl.load_typed_gapfill_aois(tid) or []
+        allc = [c for c in cards if c.get('x') is not None and c.get('y') is not None]
+        if not any(0 <= c.get('position', -1) < N_SLOT for c in allc):
+            continue
+        try:
+            _, _, cl = dl.load_mouse_events(tid, space='screenshot')
+            xy = dl.get_click_page_xy(cl)
+            ca = dl.attribute_click_to_typed_gapfill(xy[0], xy[1], tid) if xy else None
+        except Exception:
+            ca = None
+        clicked = ca[0] if ca else None
+
+        def where(f):
+            best, area = None, float('inf')
+            for c in allc:
+                if c['x'] <= f['x'] <= c['x'] + c['width'] and c['y'] <= f['y'] <= c['y'] + c['height']:
+                    a = max(1.0, c['width'] * c['height'])
+                    if a < area:
+                        best, area = c, a
+            return best if best is not None and best.get('position', -1) >= 0 else None
+
+        runs, cur, run = [], None, []
+        for f in fixes[1:]:
+            c = where(f)
+            if c is None:
+                if run:
+                    runs.append((cur, run))
+                run, cur = [], None
+            elif cur is None or c['position'] != cur['position']:
+                if run:
+                    runs.append((cur, run))
+                cur, run = c, [f]
+            else:
+                run.append(f)
+        if run:
+            runs.append((cur, run))
+        visited, frontier, k = set(), -1, 0
+        for c, r in runs:
+            p = c['position']
+            if p not in visited and p < N_SLOT and p > frontier and c['type'] == 'organic':
+                d = land[p]
+                for f in r:
+                    d['dx_deg'].append((f['x'] - c['x']) / PXD)
+                    d['dy_px'].append(f['y'] - c['y'])
+                d['reach_deg'].append((max(f['x'] for f in r) - c['x']) / PXD)
+                d['box_w_deg'].append(c['width'] / PXD)
+                if clicked is not None and p != clicked and p >= 1:
+                    model.append({'trial': tid, 'pid': tid.split('-')[0], 'slot': p, 'order': k,
+                                  'after_choice': int(clicked in visited),
+                                  'reach_deg': (max(f['x'] for f in r) - c['x']) / PXD,
+                                  'log_nfix': math.log(len(r)), 'log_dwell': math.log(sum(f['d'] for f in r)),
+                                  'log_fixms': math.log(np.mean([f['d'] for f in r]))})
+            if p not in visited:
+                k += 1
+            visited.add(p)
+            frontier = max(frontier, p)
+    by_slot = []
+    for p in range(N_SLOT):
+        d = land[p]
+        dx, dy = np.array(d['dx_deg']), np.array(d['dy_px'])
+        by_slot.append({'slot': p, 'n_looks': len(d['reach_deg']), 'box_width_deg_median': float(np.median(d['box_w_deg'])),
+                        'x_from_box_left_deg_median': float(np.median(dx)),
+                        'x_from_box_left_deg_iqr': [float(np.percentile(dx, 25)), float(np.percentile(dx, 75))],
+                        'y_from_box_top_px_median': float(np.median(dy)), 'share_fix_top_25px': float(np.mean(dy < 25)),
+                        'rightmost_reach_deg_median': float(np.median(d['reach_deg']))})
+    M = pd.DataFrame(model)
+    models = {}
+    for y in ['reach_deg', 'log_nfix', 'log_dwell', 'log_fixms']:
+        m = smf.ols(f'{y} ~ order + after_choice + C(slot) + C(pid)', M).fit(
+            cov_type='cluster', cov_kwds={'groups': M['pid']})
+        # within-trial: demean outcome and predictors by trial (trials with >= 2 looks)
+        W = M[M.groupby('trial').trial.transform('size') >= 2].copy()
+        cols = [y, 'order', 'after_choice'] + [f's{j}' for j in range(1, N_SLOT)]
+        for j in range(1, N_SLOT):
+            W[f's{j}'] = (W.slot == j).astype(float)
+        W[cols] = W[cols] - W.groupby('trial')[cols].transform('mean')
+        mw = smf.ols(f'{y} ~ order + after_choice + ' + ' + '.join(f's{j}' for j in range(2, N_SLOT)) + ' - 1', W).fit(
+            cov_type='cluster', cov_kwds={'groups': W['pid']})
+        models[y] = {t: {'between_trials_pid_fe': [float(m.params[t]), float(m.params[t] - 1.96 * m.bse[t]), float(m.params[t] + 1.96 * m.bse[t])],
+                         'within_trial': [float(mw.params[t]), float(mw.params[t] - 1.96 * mw.bse[t]), float(mw.params[t] + 1.96 * mw.bse[t])]}
+                     for t in ['order', 'after_choice']}
+        models[y]['n_rows'] = int(m.nobs)
+        models[y]['n_rows_within'] = int(mw.nobs)
+    return {'by_slot': by_slot, 'models': models,
+            'definition': 'forward first visit to an organic box; model rows exclude the clicked result and slot 0; '
+                          'order = results already entered; after_choice = clicked result already visited; '
+                          'within_trial = outcome and predictors demeaned by trial'}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     g = gate(fs.load_trials())
@@ -318,6 +418,12 @@ def main():
     for r in fwd_by_slot:
         print('forward', {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
 
+    fl = first_look_detail()
+    for r in fl['by_slot']:
+        print('first-look', {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
+    for y, v in fl['models'].items():
+        print('first-look model', y, {t: [[round(x, 3) for x in v[t][w]] for w in v[t]] for t in ('order', 'after_choice')}, v['n_rows'], v['n_rows_within'])
+
     corr = known[['slot', 'top_px', 'height_px', 'visible_at_load']].corr().round(3).to_dict()
     summary = {
         'generated_utc': datetime.now(timezone.utc).isoformat(),
@@ -328,6 +434,7 @@ def main():
         'by_slot': desc, 'predictor_correlations': corr, 'models': models,
         'forward_scan': {'n_trials': n_fw, 'by_slot': fwd_by_slot, 'models_slots_1_7': fwd_models,
                          'definition': 'first visit entered below every result entered so far in the trial'},
+        'first_look_detail': fl,
         'notes': ['fixation 1 dropped (under way before page appearance, NB39 K3)',
                   'log outcomes: slot_b is a log change per slot; exp(b)-1 is the proportional change',
                   'looked is a linear probability model',
