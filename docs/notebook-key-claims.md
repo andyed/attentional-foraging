@@ -40,6 +40,7 @@ Every notebook in this project that ships key numbers to papers or external read
 - [NB36: `36_scroll_vs_cursor_deferred`](#nb36-36_scroll_vs_cursor_deferred) — viewport vs cursor on the deferred class, same rows, same window
 - [NB37: `37_engagement_states`](#nb37-37_engagement_states) — five engagement states, continuation five ways, cost tiers, periphery as next-fixation guidance, kernel validation — reader notebook over the 2026-09-14 producers
 - [NB38: `38_moves_between_results`](#nb38-38_moves_between_results) — memory-guided returns, ambient timing before major saccades, the stutter step by position, the survey vs the ad block — reader notebook over the 2026-09-14/15 producers
+- [NB39: `39_orientation_arrival`](#nb39-39_orientation_arrival) — orientation post-cascade — fixation 1 at page appearance, arrival path, time to first organic; supersedes NB06 K1–K10
 
 ### Notebooks intentionally NOT covered
 
@@ -1377,21 +1378,21 @@ Cellsplit decomposes the dd_top carousel — collapsed to a single abs-rank-0 un
 
 | ID | Claim | Value |
 |---|---|---|
-| **K1** | Trials with orientation data | **2,773** |
-| **K2** | Orientation time (cohort-wide) | **median 194 ms**, mean 464 ms |
-| **K3** | Orientation (first-viewport clickers) | median 194 ms (N=512) |
-| **K4** | Orientation (scrollers) | median 194 ms (N=2,261) |
-| **K5** | Pre-result fixations (header/chrome) | median 1, mean 1.7 |
+| **K1** | Trials with orientation data (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | **2,773** |
+| **K2** | Orientation time (cohort-wide) (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | **median 194 ms**, mean 464 ms |
+| **K3** | Orientation (first-viewport clickers) (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | median 194 ms (N=512) |
+| **K4** | Orientation (scrollers) (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | median 194 ms (N=2,261) |
+| **K5** | Pre-result fixations (header/chrome) (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | median 1, mean 1.7 |
 
 ### First fixated result position — most users land directly on result 0
 
 | ID | Claim | Value |
 |---|---|---|
-| **K6** | Position 0 | **2,516 (90.7 %)** |
-| **K7** | Position 1 | 180 (6.5 %) |
-| **K8** | Positions 0–1 combined | **97.2 %** |
-| **K9** | Position 2 | 46 (1.7 %) |
-| **K10** | Position ≥ 3 | 31 (1.1 %) |
+| **K6** | Position 0 (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | **2,516 (90.7 %)** |
+| **K7** | Position 1 (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | 180 (6.5 %) |
+| **K8** | Positions 0–1 combined (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | **97.2 %** |
+| **K9** | Position 2 (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | 46 (1.7 %) |
+| **K10** | Position ≥ 3 (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | 31 (1.1 %) |
 
 ### Time-to-interaction (first mouse/scroll event)
 
@@ -1415,10 +1416,12 @@ Cellsplit decomposes the dd_top carousel — collapsed to a single abs-rank-0 un
 | ID | Claim | Value |
 |---|---|---|
 | **K18** | TTI × LHIPA correlation | **ρ = −0.557, *p* = 5.8 × 10⁻⁵** (longer TTI → higher load) |
-| **K19** | Orientation × click depth | ρ = −0.078, *p* = 0.61 (ns) |
+| **K19** | Orientation × click depth (retired 2026-12-11: equal bands from y 200 plus a double-counted scroll offset; superseded by NB39) | ρ = −0.078, *p* = 0.61 (ns) |
 | **K20** | TTI × click depth | ρ = 0.203, *p* = 0.18 (ns) |
 
-> **The orient phase is nearly a no-op.** 90.7 % of trials land the very first fixation directly on result 0, with a stereotyped 194 ms latency. The "looking for where the results are" story fails — users know. Orientation variance lives in TTI (pre-interaction reading), not in landing-position search. TTI × LHIPA is the strongest per-participant cognitive-load anchor in the notebook.
+> **(Retired 2026-12-11; see NB39.)** The paragraph below rests on K1–K10, which came from equal page bands starting at y = 200 with the scroll offset added to page-space Y. Under the result boxes, the first fixation starts before the page appears and lands on the page top or the ad block, and the first organic result takes a median of about 3 s (NB39 K3–K9). Per-result rows K13–K17 use the same bands and have not been re-derived.
+>
+> ~~The orient phase is nearly a no-op.~~ 90.7 % of trials land the very first fixation directly on result 0, with a stereotyped 194 ms latency. The "looking for where the results are" story fails — users know. Orientation variance lives in TTI (pre-interaction reading), not in landing-position search. TTI × LHIPA is the strongest per-participant cognitive-load anchor in the notebook.
 
 ---
 
@@ -2329,6 +2332,31 @@ K and LF/HF are partially independent at the per-position level. Both decline at
 - `scripts/output/major_saccade_selection/summary.json` `f089ca5f026fc1b5…`
 - `scripts/output/next_action_by_position/summary.json` `9b0c0b28cc28f130…`
 - `scripts/output/survey_above_fold/summary.json` `ae43ecd0aa1444cd…`
+
+---
+
+<a id="nb39-39_orientation_arrival"></a>
+
+## NB39: `39_orientation_arrival` — orientation post-cascade — fixation 1 at page appearance, arrival path, time to first organic; supersedes NB06 K1–K10
+
+*Source: [`notebooks-v2/39_orientation_arrival.ipynb`](../notebooks-v2/39_orientation_arrival.ipynb)*
+*Last verified against executed notebook output: 2026-12-11.*
+
+### Orientation, post-cascade
+
+| ID | Claim | Value |
+|---|---|---|
+| **K1** | Trials (fixations and typed_gapfill boxes present); page appearance = evtrack load/pageshow | **2,763**; excluded {'no typed_gapfill AOIs': 12, 'no fixations': 1} |
+| **K2** | Gate: NB06 orientation recomputed with NB06 method (equal bands y 200 to doc_h − 400, scroll added to page-space Y) | K1 2,773, K2 median 194 ms, K6 position 0 2,516: all match |
+| **K3** | Fixation 1 begins at page appearance (gaze already on the screen when the SERP appears) | **94.6 %**; duration median 226 ms [152, 334] |
+| **K4** | Fixation 1 position (page px; screen 1280 wide) | median x 571, y 173; within 60 px of centre x 39.7 % |
+| **K5** | Fixation 1 lands on | **page top, no box 43.0 %, ad 36.7 %, organic 12.4 %, widget 3.7 %** |
+| **K6** | Arrival path, median x by fixation 1 → 5 (title column starts near x 280) | 571 → 506 → 428 → 322 → 286; within 60 px of centre x: 39.7 % → 5.1 % |
+| **K7** | Fixations 2 and 5 land on | 2: ad 54.9 %, page top, no box 18.8 %, organic 14.6 %, widget 5.7 %; 5: ad 44.0 %, page top, no box 19.3 %, organic 17.4 %, between boxes 6.3 % |
+| **K8** | Load → first fixation in any main-column box (organic, ad, widget) | fixation index median 0 (0-based), 87 ms [0, 275] |
+| **K9** | Load → first fixation on an organic result | **fixation 12 (median), 2.92 s** [0.79, 6.58]; never on organic 116 |
+
+> **Orientation is not a no-op, and it is not a landing on result 0.** The first fixation is already under way when the page appears, usually near the top of the screen and often near its horizontal centre (K3, K4). Over the next four fixations gaze moves left to where result titles start, mostly through the block at the top of the page, which on AdSERP is usually ads (K5–K7). A main-column box is reached almost at once (K8); the first organic result takes a median of about three seconds (K9).
 
 ---
 
