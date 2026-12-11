@@ -1,0 +1,325 @@
+{
+  "generated_utc": "2026-12-11T18:41:04.711841+00:00",
+  "producer": "scripts/f_survival_degrees.py",
+  "regime": "[LAB, AdSERP, absolute-band, legacy pre-2026-05-01]; robustness row [LAB, AdSERP, typed]",
+  "viewing_distance_cm": 65.0,
+  "pixel_pitch_cm": 0.0264,
+  "px_per_deg": 42.97648561871755,
+  "n_trials": 2768,
+  "gate": {
+    "passed": true,
+    "shipped_source": "osec-explainer.md table + f-survival-effect.png (2026-04-04)",
+    "n_fix_relative_tolerance": 0.002,
+    "checks": [
+      {
+        "metric": "std_px",
+        "position": 0,
+        "shipped": 211,
+        "recomputed": 211,
+        "ok": true
+      },
+      {
+        "metric": "std_px",
+        "position": 3,
+        "shipped": 210,
+        "recomputed": 210,
+        "ok": true
+      },
+      {
+        "metric": "std_px",
+        "position": 5,
+        "shipped": 210,
+        "recomputed": 210,
+        "ok": true
+      },
+      {
+        "metric": "std_px",
+        "position": 7,
+        "shipped": 214,
+        "recomputed": 214,
+        "ok": true
+      },
+      {
+        "metric": "iqr_px",
+        "position": 0,
+        "shipped": 237,
+        "recomputed": 237,
+        "ok": true
+      },
+      {
+        "metric": "iqr_px",
+        "position": 3,
+        "shipped": 244,
+        "recomputed": 244,
+        "ok": true
+      },
+      {
+        "metric": "iqr_px",
+        "position": 5,
+        "shipped": 244,
+        "recomputed": 244,
+        "ok": true
+      },
+      {
+        "metric": "iqr_px",
+        "position": 7,
+        "shipped": 214,
+        "recomputed": 214,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 0,
+        "shipped": 86,
+        "recomputed": 86,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 1,
+        "shipped": 80,
+        "recomputed": 80,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 2,
+        "shipped": 76,
+        "recomputed": 76,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 3,
+        "shipped": 76,
+        "recomputed": 76,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 4,
+        "shipped": 71,
+        "recomputed": 71,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 5,
+        "shipped": 64,
+        "recomputed": 64,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 6,
+        "shipped": 53,
+        "recomputed": 53,
+        "ok": true
+      },
+      {
+        "metric": "reach_pct",
+        "position": 7,
+        "shipped": 42,
+        "recomputed": 42,
+        "ok": true
+      },
+      {
+        "metric": "n_fix",
+        "position": 0,
+        "shipped": 21941,
+        "recomputed": 21952,
+        "ok": true
+      },
+      {
+        "metric": "n_fix",
+        "position": 3,
+        "shipped": 10147,
+        "recomputed": 10150,
+        "ok": true
+      },
+      {
+        "metric": "n_fix",
+        "position": 5,
+        "shipped": 7383,
+        "recomputed": 7383,
+        "ok": true
+      },
+      {
+        "metric": "n_fix",
+        "position": 7,
+        "shipped": 3634,
+        "recomputed": 3634,
+        "ok": true
+      }
+    ]
+  },
+  "by_band": [
+    {
+      "position": 0,
+      "n_fix": 21952,
+      "reach_pct": 85.80202312138728,
+      "std_px": 211.32931582553306,
+      "iqr_px": 237.0,
+      "std_deg": 4.868222897933403,
+      "iqr_deg": 5.444513269433074
+    },
+    {
+      "position": 1,
+      "n_fix": 11359,
+      "reach_pct": 79.58815028901734,
+      "std_px": 241.27718317373584,
+      "iqr_px": 357.0,
+      "std_deg": 5.562177074000206,
+      "iqr_deg": 8.234660463831066
+    },
+    {
+      "position": 2,
+      "n_fix": 10058,
+      "reach_pct": 75.72254335260115,
+      "std_px": 218.07580007260606,
+      "iqr_px": 289.0,
+      "std_deg": 5.018920705335326,
+      "iqr_deg": 6.644754165950278
+    },
+    {
+      "position": 3,
+      "n_fix": 10150,
+      "reach_pct": 76.3728323699422,
+      "std_px": 210.46780356897636,
+      "iqr_px": 244.0,
+      "std_deg": 4.846293211906804,
+      "iqr_deg": 5.602829365402636
+    },
+    {
+      "position": 4,
+      "n_fix": 8019,
+      "reach_pct": 70.52023121387283,
+      "std_px": 213.98428951665622,
+      "iqr_px": 239.0,
+      "std_deg": 4.913764881856313,
+      "iqr_deg": 5.487940986493442
+    },
+    {
+      "position": 5,
+      "n_fix": 7383,
+      "reach_pct": 64.01734104046243,
+      "std_px": 210.45379176437297,
+      "iqr_px": 244.0,
+      "std_deg": 4.846413314191204,
+      "iqr_deg": 5.6048300811740654
+    },
+    {
+      "position": 6,
+      "n_fix": 5109,
+      "reach_pct": 52.60115606936416,
+      "std_px": 224.70645962919474,
+      "iqr_px": 264.0,
+      "std_deg": 5.169476644090551,
+      "iqr_deg": 6.06820503845134
+    },
+    {
+      "position": 7,
+      "n_fix": 3634,
+      "reach_pct": 41.51011560693642,
+      "std_px": 213.81454491733155,
+      "iqr_px": 214.0,
+      "std_deg": 4.924863447864801,
+      "iqr_deg": 4.908487264034968
+    }
+  ],
+  "strip_pairs": [
+    {
+      "positions": [
+        0,
+        1
+      ],
+      "n_fix": 33311
+    },
+    {
+      "positions": [
+        2,
+        3
+      ],
+      "n_fix": 20208
+    },
+    {
+      "positions": [
+        4,
+        5
+      ],
+      "n_fix": 15402
+    },
+    {
+      "positions": [
+        6,
+        7
+      ],
+      "n_fix": 8743
+    }
+  ],
+  "typed_slot_robustness": {
+    "n_trials": 2756,
+    "rows": [
+      {
+        "slot": 0,
+        "n_fix": 32299,
+        "reach_pct": 94.48476052249637,
+        "std_deg": 5.120331323407927,
+        "iqr_deg": 7.20738865948179
+      },
+      {
+        "slot": 1,
+        "n_fix": 17165,
+        "reach_pct": 85.99419448476053,
+        "std_deg": 5.0155808876019154,
+        "iqr_deg": 5.744455326258246
+      },
+      {
+        "slot": 2,
+        "n_fix": 10219,
+        "reach_pct": 70.21044992743106,
+        "std_deg": 5.129538909658343,
+        "iqr_deg": 5.719754520530486
+      },
+      {
+        "slot": 3,
+        "n_fix": 6775,
+        "reach_pct": 53.120464441219156,
+        "std_deg": 5.127607019595227,
+        "iqr_deg": 5.393525609386777
+      },
+      {
+        "slot": 4,
+        "n_fix": 4843,
+        "reach_pct": 38.31640058055152,
+        "std_deg": 5.06524114161265,
+        "iqr_deg": 5.1742272586431355
+      },
+      {
+        "slot": 5,
+        "n_fix": 2507,
+        "reach_pct": 25.65312046444122,
+        "std_deg": 5.729377020931203,
+        "iqr_deg": 4.626818378757822
+      },
+      {
+        "slot": 6,
+        "n_fix": 1490,
+        "reach_pct": 17.16255442670537,
+        "std_deg": 5.949231637545222,
+        "iqr_deg": 4.307440437607129
+      },
+      {
+        "slot": 7,
+        "n_fix": 987,
+        "reach_pct": 13.098693759071118,
+        "std_deg": 5.10145252754273,
+        "iqr_deg": 4.854647945888906
+      }
+    ]
+  },
+  "figures": [
+    "site/explainer/f-survival-effect.png",
+    "site/explainer/f-horizontal-by-depth.png"
+  ]
+}
