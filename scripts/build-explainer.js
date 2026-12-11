@@ -125,7 +125,7 @@ const html = `<!DOCTYPE html>
     .mg-callout[data-type="warning"] { background: #fdf9f0; border-left: 3px solid #cc880080; }
     .mg-callout[data-type="tip"] { background: #f2faf4; border-left: 3px solid #22883380; }
     .stats-detail {
-      font-size: 0.82em; color: #6a5a4a; background: #f8f4ee; border-radius: 3px;
+      font-size: 0.82em; color: #4a3e32; background: #f8f4ee; border-radius: 3px;
       padding: 3px 8px; margin: 0.2em 0; display: inline;
       border-bottom: 1px dashed #d4a574;
     }
