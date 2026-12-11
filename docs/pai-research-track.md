@@ -49,6 +49,16 @@ contributions.
 >    returns executed from memory with half the peripheral ramp
 >    (`return_is_memory.md`).
 >
+> 6. **Never-fixated results did not have high PAI availability**
+>    (`pai_unfixated_availability.md`, 2026-12-11, gate reproduces census
+>    mass on 34,317 rows). Over matched windows (fixations before the
+>    paired result's first fixation, on screen only), a never-fixated
+>    result out-accrues the fixated one in 0.29 [0.26, 0.32] of pairs per
+>    participant under Eq. 2 gated at 200 px, 0.50 under the ungated
+>    published kernel. In a discrete-time hazard, prior availability pulls
+>    the next fixation (+0.37, 44/46 participants) and adds nothing to
+>    eventual fixation. Screening hypothesis not supported; guidance is.
+>
 > Venue: the CHIIR 2027 paper (abstract 2026-10-08) uses PAI as the
 > instrument for the zero-fixation tier with Duchowski as coauthor; the
 > kernel method result goes to the ETRA 2027 short paper (abstract

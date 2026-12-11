@@ -1,0 +1,740 @@
+{
+ "schema_version": 1,
+ "generated_utc": "2026-12-11T16:51:55.743408+00:00",
+ "regime": "[LAB, AdSERP, typed]",
+ "gate": {
+  "target": "engagement_state_census/gate_200px/states.csv pai_mass and fixated",
+  "states_sha256": "e13643b421715c4adc02704db08c8e2916b8599bf81528662835b2f232e3dcdb",
+  "rows_checked": 34317,
+  "max_rel_err_mass": 0.0,
+  "fixated_mismatches": 0,
+  "tolerance": 1e-06,
+  "pass": true,
+  "full_run": true
+ },
+ "hypothesis": "never-fixated results had HIGH PAI availability (peripheral screening)",
+ "kernels": {
+  "eq2_ungated": "published PAI Eq. 2, rect exterior, ungated",
+  "eq2_gate200": "published PAI Eq. 2, rect exterior, OGD <= 200 px (census primary)",
+  "bcm2deg_gate200": "PROPOSAL boundary 1/(1+E/2deg), 43 px/deg, OGD <= 200 px"
+ },
+ "availability_rule": "sum of fixation duration x alpha over fixations made while the result centre was in the viewport, excluding fixations assigned to the result itself, fixations before the observation cutoff (final mousedown - 500 ms) only",
+ "min_onscreen_ms_never_fixated": 500.0,
+ "px_per_deg": 43.0,
+ "skips": {
+  "no_scroll_stream": 457,
+  "too_few_fixations_before_cutoff": 2
+ },
+ "A_matched_window_pairs": {
+  "n_pairs": 19458,
+  "n_trials": 1518,
+  "n_participants": 46,
+  "by_kernel": {
+   "eq2_ungated": {
+    "all": {
+     "pairs": 19458,
+     "P(A_never > A_fixated) pooled": 0.23959296947271044,
+     "tie_share": 0.09250693802035152,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.24455956067697263,
+      "median": 0.23001827713388273,
+      "ci95": [
+       0.21781235839535756,
+       0.2734823004585581
+      ]
+     }
+    },
+    "never ABOVE fixated": {
+     "pairs": 3598,
+     "P(A_never > A_fixated) pooled": 0.886881600889383,
+     "tie_share": 0.05058365758754864,
+     "per_participant": {
+      "n": 45,
+      "mean": 0.8862870886741155,
+      "median": 0.8898305084745762,
+      "ci95": [
+       0.8673253880277144,
+       0.9046252092366728
+      ]
+     }
+    },
+    "never BELOW fixated": {
+     "pairs": 15860,
+     "P(A_never > A_fixated) pooled": 0.09274905422446406,
+     "tie_share": 0.10201765447667087,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.10603241884663017,
+      "median": 0.0941160574765312,
+      "ci95": [
+       0.09141791377505525,
+       0.12211616140902895
+      ]
+     }
+    },
+    "adjacent (|dpos| = 1)": {
+     "pairs": 2770,
+     "P(A_never > A_fixated) pooled": 0.40974729241877256,
+     "tie_share": 0.15379061371841155,
+     "per_participant": {
+      "n": 45,
+      "mean": 0.3955107003698557,
+      "median": 0.38271604938271603,
+      "ci95": [
+       0.3681637690137131,
+       0.42344692309450693
+      ]
+     }
+    },
+    "|dpos| = 2-3": {
+     "pairs": 6021,
+     "P(A_never > A_fixated) pooled": 0.28400597907324365,
+     "tie_share": 0.09599734263411394,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.2835161814603543,
+      "median": 0.27487664473684215,
+      "ci95": [
+       0.25456511841507723,
+       0.3135813327810509
+      ]
+     }
+    },
+    "|dpos| >= 4": {
+     "pairs": 10667,
+     "P(A_never > A_fixated) pooled": 0.17033842692415863,
+     "tie_share": 0.0746226680416237,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.17535358526503372,
+      "median": 0.15010969723562967,
+      "ci95": [
+       0.14795226136015682,
+       0.20506266426213682
+      ]
+     }
+    },
+    "zero_availability_share": {
+     "never": 0.6599856100318635,
+     "fixated": 0.15212252030013362
+    }
+   },
+   "eq2_gate200": {
+    "all": {
+     "pairs": 19458,
+     "P(A_never > A_fixated) pooled": 0.23830815088909446,
+     "tie_share": 0.18100524205982116,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.23934220110432908,
+      "median": 0.23330879117159203,
+      "ci95": [
+       0.21486234944120242,
+       0.26529235425722525
+      ]
+     }
+    },
+    "never ABOVE fixated": {
+     "pairs": 3598,
+     "P(A_never > A_fixated) pooled": 0.7900222345747637,
+     "tie_share": 0.122568093385214,
+     "per_participant": {
+      "n": 45,
+      "mean": 0.8061983931669875,
+      "median": 0.7976190476190477,
+      "ci95": [
+       0.7787584711043491,
+       0.8335670337796725
+      ]
+     }
+    },
+    "never BELOW fixated": {
+     "pairs": 15860,
+     "P(A_never > A_fixated) pooled": 0.11314627994955864,
+     "tie_share": 0.1942622950819672,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.11942068183538485,
+      "median": 0.1143783542039356,
+      "ci95": [
+       0.1058567763030095,
+       0.13410771343554156
+      ]
+     }
+    },
+    "adjacent (|dpos| = 1)": {
+     "pairs": 2770,
+     "P(A_never > A_fixated) pooled": 0.35379061371841153,
+     "tie_share": 0.2527075812274368,
+     "per_participant": {
+      "n": 45,
+      "mean": 0.33939771502131294,
+      "median": 0.35436893203883496,
+      "ci95": [
+       0.31523794843683417,
+       0.3627753140725736
+      ]
+     }
+    },
+    "|dpos| = 2-3": {
+     "pairs": 6021,
+     "P(A_never > A_fixated) pooled": 0.2705530642750374,
+     "tie_share": 0.17970436804517523,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.2685960494440769,
+      "median": 0.2585994480583481,
+      "ci95": [
+       0.23972107936703943,
+       0.29865498587525746
+      ]
+     }
+    },
+    "|dpos| >= 4": {
+     "pairs": 10667,
+     "P(A_never > A_fixated) pooled": 0.19011905877941315,
+     "tie_share": 0.16311990250304678,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.19529854523504256,
+      "median": 0.18189648919193385,
+      "ci95": [
+       0.17036521041826236,
+       0.22258181521676823
+      ]
+     }
+    },
+    "zero_availability_share": {
+     "never": 0.7761332099907493,
+     "fixated": 0.24771302292116354
+    }
+   },
+   "bcm2deg_gate200": {
+    "all": {
+     "pairs": 19458,
+     "P(A_never > A_fixated) pooled": 0.2267190872648782,
+     "tie_share": 0.1649193133929489,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.22892209408823821,
+      "median": 0.22798857609139128,
+      "ci95": [
+       0.20405541155931545,
+       0.25540692200762466
+      ]
+     }
+    },
+    "never ABOVE fixated": {
+     "pairs": 3598,
+     "P(A_never > A_fixated) pooled": 0.7730683713173986,
+     "tie_share": 0.12145636464702612,
+     "per_participant": {
+      "n": 45,
+      "mean": 0.791471984853375,
+      "median": 0.7971698113207547,
+      "ci95": [
+       0.7613629014923435,
+       0.8208849797235932
+      ]
+     }
+    },
+    "never BELOW fixated": {
+     "pairs": 15860,
+     "P(A_never > A_fixated) pooled": 0.10277427490542244,
+     "tie_share": 0.17477931904161412,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.1108451521575834,
+      "median": 0.09943586449576898,
+      "ci95": [
+       0.09657896214442759,
+       0.1265483695740201
+      ]
+     }
+    },
+    "adjacent (|dpos| = 1)": {
+     "pairs": 2770,
+     "P(A_never > A_fixated) pooled": 0.34296028880866425,
+     "tie_share": 0.24981949458483754,
+     "per_participant": {
+      "n": 45,
+      "mean": 0.3289970644140205,
+      "median": 0.3352272727272727,
+      "ci95": [
+       0.304866781909037,
+       0.35273764984697076
+      ]
+     }
+    },
+    "|dpos| = 2-3": {
+     "pairs": 6021,
+     "P(A_never > A_fixated) pooled": 0.26216575319714336,
+     "tie_share": 0.17256269722637435,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.26150718967798214,
+      "median": 0.24568852887379147,
+      "ci95": [
+       0.2325527069995298,
+       0.29194086153261906
+      ]
+     }
+    },
+    "|dpos| >= 4": {
+     "pairs": 10667,
+     "P(A_never > A_fixated) pooled": 0.1765257335708259,
+     "tie_share": 0.1385581700571857,
+     "per_participant": {
+      "n": 46,
+      "mean": 0.18358794380877638,
+      "median": 0.16916136615044247,
+      "ci95": [
+       0.15725301854693022,
+       0.21212246971634285
+      ]
+     }
+    },
+    "zero_availability_share": {
+     "never": 0.7757734607873368,
+     "fixated": 0.23080481036077705
+    }
+   },
+   "rate_eq2_ungated": {
+    "all": {
+     "pairs": 4016,
+     "P(A_never > A_fixated) pooled": 0.5039840637450199,
+     "tie_share": 0.0,
+     "per_participant": {
+      "n": 44,
+      "mean": 0.5032352291679315,
+      "median": 0.4757543103448276,
+      "ci95": [
+       0.47099010096407945,
+       0.5370087247115551
+      ]
+     }
+    },
+    "never ABOVE fixated": {
+     "pairs": 1646,
+     "P(A_never > A_fixated) pooled": 0.574726609963548,
+     "tie_share": 0.0,
+     "per_participant": {
+      "n": 38,
+      "mean": 0.581333650377038,
+      "median": 0.5313725490196078,
+      "ci95": [
+       0.5376447041721305,
+       0.6272979436816521
+      ]
+     }
+    },
+    "never BELOW fixated": {
+     "pairs": 2370,
+     "P(A_never > A_fixated) pooled": 0.4548523206751055,
+     "tie_share": 0.0,
+     "per_participant": {
+      "n": 44,
+      "mean": 0.4502205234910809,
+      "median": 0.4144437215354587,
+      "ci95": [
+       0.4104176895223179,
+       0.49043882242026715
+      ]
+     }
+    },
+    "adjacent (|dpos| = 1)": {
+     "pairs": 1349,
+     "P(A_never > A_fixated) pooled": 0.5055596738324685,
+     "tie_share": 0.0,
+     "per_participant": {
+      "n": 42,
+      "mean": 0.5036449917288016,
+      "median": 0.5,
+      "ci95": [
+       0.46505240414119864,
+       0.543985206580866
+      ]
+     }
+    },
+    "|dpos| = 2-3": {
+     "pairs": 1632,
+     "P(A_never > A_fixated) pooled": 0.4957107843137255,
+     "tie_share": 0.0,
+     "per_participant": {
+      "n": 42,
+      "mean": 0.494720279866673,
+      "median": 0.4818121693121693,
+      "ci95": [
+       0.45092192126588404,
+       0.540179823946493
+      ]
+     }
+    },
+    "|dpos| >= 4": {
+     "pairs": 1035,
+     "P(A_never > A_fixated) pooled": 0.514975845410628,
+     "tie_share": 0.0,
+     "per_participant": {
+      "n": 34,
+      "mean": 0.5166363824696751,
+      "median": 0.46411483253588515,
+      "ci95": [
+       0.4632235204699658,
+       0.571912556568717
+      ]
+     }
+    },
+    "zero_availability_share": {
+     "never": 0.0,
+     "fixated": 0.00099601593625498
+    }
+   },
+   "rate_eq2_gate200": {
+    "all": {
+     "pairs": 4016,
+     "P(A_never > A_fixated) pooled": 0.3198456175298805,
+     "tie_share": 0.03212151394422311,
+     "per_participant": {
+      "n": 44,
+      "mean": 0.29310107617813547,
+      "median": 0.29238505747126436,
+      "ci95": [
+       0.2615464629799475,
+       0.3228126925021091
+      ]
+     }
+    },
+    "never ABOVE fixated": {
+     "pairs": 1646,
+     "P(A_never > A_fixated) pooled": 0.5039489671931956,
+     "tie_share": 0.027339003645200487,
+     "per_participant": {
+      "n": 38,
+      "mean": 0.5058086293024209,
+      "median": 0.5071428571428571,
+      "ci95": [
+       0.4622293358280721,
+       0.550968906695295
+      ]
+     }
+    },
+    "never BELOW fixated": {
+     "pairs": 2370,
+     "P(A_never > A_fixated) pooled": 0.19198312236286919,
+     "tie_share": 0.035443037974683546,
+     "per_participant": {
+      "n": 44,
+      "mean": 0.17591612877455942,
+      "median": 0.17662337662337663,
+      "ci95": [
+       0.14447781387171083,
+       0.20793347102396867
+      ]
+     }
+    },
+    "adjacent (|dpos| = 1)": {
+     "pairs": 1349,
+     "P(A_never > A_fixated) pooled": 0.32431430689399554,
+     "tie_share": 0.06745737583395107,
+     "per_participant": {
+      "n": 42,
+      "mean": 0.3088292286885081,
+      "median": 0.3093112244897959,
+      "ci95": [
+       0.27751563513752286,
+       0.33974957973517983
+      ]
+     }
+    },
+    "|dpos| = 2-3": {
+     "pairs": 1632,
+     "P(A_never > A_fixated) pooled": 0.2662377450980392,
+     "tie_share": 0.02144607843137255,
+     "per_participant": {
+      "n": 42,
+      "mean": 0.25845887282027225,
+      "median": 0.26264367816091955,
+      "ci95": [
+       0.22399538796081506,
+       0.29400653749149025
+      ]
+     }
+    },
+    "|dpos| >= 4": {
+     "pairs": 1035,
+     "P(A_never > A_fixated) pooled": 0.39855072463768115,
+     "tie_share": 0.002898550724637681,
+     "per_participant": {
+      "n": 34,
+      "mean": 0.3841402963584967,
+      "median": 0.3859696641386782,
+      "ci95": [
+       0.3390469862217265,
+       0.42697431827145216
+      ]
+     }
+    },
+    "zero_availability_share": {
+     "never": 0.35034860557768926,
+     "fixated": 0.0973605577689243
+    }
+   },
+   "rate_bcm2deg_gate200": {
+    "all": {
+     "pairs": 4016,
+     "P(A_never > A_fixated) pooled": 0.3083914342629482,
+     "tie_share": 0.031125498007968128,
+     "per_participant": {
+      "n": 44,
+      "mean": 0.2855380615384769,
+      "median": 0.29027777777777775,
+      "ci95": [
+       0.25371506685730605,
+       0.31498535177748255
+      ]
+     }
+    },
+    "never ABOVE fixated": {
+     "pairs": 1646,
+     "P(A_never > A_fixated) pooled": 0.49544349939246657,
+     "tie_share": 0.027339003645200487,
+     "per_participant": {
+      "n": 38,
+      "mean": 0.5012003895437825,
+      "median": 0.521286231884058,
+      "ci95": [
+       0.45992660490218884,
+       0.5416748229826551
+      ]
+     }
+    },
+    "never BELOW fixated": {
+     "pairs": 2370,
+     "P(A_never > A_fixated) pooled": 0.17848101265822786,
+     "tie_share": 0.03375527426160337,
+     "per_participant": {
+      "n": 44,
+      "mean": 0.1673364319120282,
+      "median": 0.16823899371069181,
+      "ci95": [
+       0.13363300535050276,
+       0.2025418676152713
+      ]
+     }
+    },
+    "adjacent (|dpos| = 1)": {
+     "pairs": 1349,
+     "P(A_never > A_fixated) pooled": 0.3080059303187546,
+     "tie_share": 0.06597479614529281,
+     "per_participant": {
+      "n": 42,
+      "mean": 0.29237140798659184,
+      "median": 0.29321266968325793,
+      "ci95": [
+       0.2606964340904445,
+       0.32303053963601486
+      ]
+     }
+    },
+    "|dpos| = 2-3": {
+     "pairs": 1632,
+     "P(A_never > A_fixated) pooled": 0.2613357843137255,
+     "tie_share": 0.02022058823529412,
+     "per_participant": {
+      "n": 42,
+      "mean": 0.2523942308903474,
+      "median": 0.2544642857142857,
+      "ci95": [
+       0.21687458667171533,
+       0.28874620650994065
+      ]
+     }
+    },
+    "|dpos| >= 4": {
+     "pairs": 1035,
+     "P(A_never > A_fixated) pooled": 0.38309178743961353,
+     "tie_share": 0.002898550724637681,
+     "per_participant": {
+      "n": 34,
+      "mean": 0.3755314805360456,
+      "median": 0.38461538461538464,
+      "ci95": [
+       0.3343004557553712,
+       0.41488304517274843
+      ]
+     }
+    },
+    "zero_availability_share": {
+     "never": 0.3500996015936255,
+     "fixated": 0.09561752988047809
+    }
+   }
+  }
+ },
+ "B_discrete_time_hazard": {
+  "rows": 256747,
+  "events_next": 13961,
+  "rows_ever_fixated_later": 202393,
+  "participants": 46,
+  "by_kernel": {
+   "eq2_ungated": {
+    "zero_prior_share": 0.0810369741418595,
+    "next fixation lands here": {
+     "auc_full": 0.8143484791381197,
+     "auc_gain_over_baseline_per_participant": {
+      "n": 46,
+      "mean": 0.0004159564819551472,
+      "median": 0.0003668722273142966,
+      "ci95": [
+       0.00013362157035287704,
+       0.0006928560810999755
+      ]
+     },
+     "standardized_coefs_pooled": {
+      "position": 0.0036657907353167133,
+      "log current distance": -0.9201299220651764,
+      "log on-screen ms so far": -0.5074932537450426,
+      "log fixation index": 0.0016399961290737958,
+      "log prior availability": 0.12079145111965385
+     },
+     "prior_coef_sign_per_participant": {
+      "negative": 12,
+      "positive": 34,
+      "n": 46
+     }
+    },
+    "fixated at any later point": {
+     "auc_full": 0.6868846222239422,
+     "auc_gain_over_baseline_per_participant": {
+      "n": 46,
+      "mean": -9.128533729243928e-05,
+      "median": -0.0001473462637626155,
+      "ci95": [
+       -0.0003991394967603739,
+       0.0002135243857641189
+      ]
+     },
+     "standardized_coefs_pooled": {
+      "position": -0.4382967436207862,
+      "log current distance": -0.27343795727876913,
+      "log on-screen ms so far": -0.015182012787826478,
+      "log fixation index": -0.33253630729173245,
+      "log prior availability": -0.06739345880193068
+     },
+     "prior_coef_sign_per_participant": {
+      "negative": 29,
+      "positive": 17,
+      "n": 46
+     }
+    }
+   },
+   "eq2_gate200": {
+    "zero_prior_share": 0.5043252696234036,
+    "next fixation lands here": {
+     "auc_full": 0.8177159572243032,
+     "auc_gain_over_baseline_per_participant": {
+      "n": 46,
+      "mean": 0.0016091672911414064,
+      "median": 0.003412618693839742,
+      "ci95": [
+       -0.00047536793300855776,
+       0.003665721361363157
+      ]
+     },
+     "standardized_coefs_pooled": {
+      "position": 0.03727589568009339,
+      "log current distance": -0.8391640136194549,
+      "log on-screen ms so far": -0.5374685039087664,
+      "log fixation index": -0.06901056798465699,
+      "log prior availability": 0.36699335504285185
+     },
+     "prior_coef_sign_per_participant": {
+      "negative": 2,
+      "positive": 44,
+      "n": 46
+     }
+    },
+    "fixated at any later point": {
+     "auc_full": 0.6916295631846169,
+     "auc_gain_over_baseline_per_participant": {
+      "n": 46,
+      "mean": 0.000881425713678511,
+      "median": 0.0038211263162907794,
+      "ci95": [
+       -0.0029659373080167958,
+       0.00459997935134649
+      ]
+     },
+     "standardized_coefs_pooled": {
+      "position": -0.4661117208984867,
+      "log current distance": -0.3753767564746636,
+      "log on-screen ms so far": -0.006392741861747783,
+      "log fixation index": -0.2765786289128951,
+      "log prior availability": -0.23655798660172958
+     },
+     "prior_coef_sign_per_participant": {
+      "negative": 35,
+      "positive": 11,
+      "n": 46
+     }
+    }
+   },
+   "bcm2deg_gate200": {
+    "zero_prior_share": 0.5026309947146412,
+    "next fixation lands here": {
+     "auc_full": 0.8182466857213885,
+     "auc_gain_over_baseline_per_participant": {
+      "n": 46,
+      "mean": 0.001900034425521736,
+      "median": 0.003286585521661667,
+      "ci95": [
+       -0.00038732449814305044,
+       0.0041925628595987675
+      ]
+     },
+     "standardized_coefs_pooled": {
+      "position": 0.04363586522881408,
+      "log current distance": -0.8274690288447575,
+      "log on-screen ms so far": -0.5440059913658704,
+      "log fixation index": -0.06672455290282593,
+      "log prior availability": 0.3899641878707542
+     },
+     "prior_coef_sign_per_participant": {
+      "negative": 1,
+      "positive": 45,
+      "n": 46
+     }
+    },
+    "fixated at any later point": {
+     "auc_full": 0.6915904275494934,
+     "auc_gain_over_baseline_per_participant": {
+      "n": 46,
+      "mean": 0.0009917030898033588,
+      "median": 0.0024936064551535075,
+      "ci95": [
+       -0.002681386700548848,
+       0.004571449656227318
+      ]
+     },
+     "standardized_coefs_pooled": {
+      "position": -0.46584210466230735,
+      "log current distance": -0.3780484699413123,
+      "log on-screen ms so far": -0.006130773001652204,
+      "log fixation index": -0.27878496451455764,
+      "log prior availability": -0.2369307238788334
+     },
+     "prior_coef_sign_per_participant": {
+      "negative": 36,
+      "positive": 10,
+      "n": 46
+     }
+    }
+   }
+  },
+  "baseline_auc": {
+   "next fixation lands here": 0.8141451211761459,
+   "fixated at any later point": 0.6867579846388068
+  }
+ }
+}

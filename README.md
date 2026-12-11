@@ -17,6 +17,12 @@ Start with the [two linked posters](docs/visualizations/README.md), or the
 [construct-to-observable map](docs/foraging-constructs.md) connects the
 foraging account to the measurements that can support or challenge it.
 
+The [PAI demo](https://andyed.github.io/approach-retreat/pai/) applies the
+Peripheral Attention Index (Duchowski, Gehrer & Svaldi, ETTAC 2026) to one
+AdSERP trial on its AllSERP-typed AOIs: what each fixation delivers to the
+results it does not land on. Status of the PAI analyses:
+[PAI research track](docs/pai-research-track.md).
+
 ## Not a cascade
 
 The cascade model of click position bias assumes that a searcher examines
