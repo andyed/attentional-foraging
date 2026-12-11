@@ -3,6 +3,7 @@
 **Tags:** `[LAB, AdSERP, organic_hybrid]`
 **Producer:** `scripts/pai_exposure_ablation.py` → `scripts/output/ablations/pai_exposure_ablation.json`
 **Generated:** 2026-08-18 (direct answer to Duchowski's 2026-08-17 ask)
+**Retired:** every number here is on the gaze-selected rows the 2026-09-04 lineage audit retired. The post-fix re-derivation is `pai_click_increment.md` (2026-12-11).
 
 ## Question
 

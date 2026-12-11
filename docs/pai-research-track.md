@@ -49,6 +49,18 @@ contributions.
 >    returns executed from memory with half the peripheral ramp
 >    (`return_is_memory.md`).
 >
+> 5. **Click prediction, re-derived 2026-12-11** (`pai_click_increment.md`,
+>    `[LAB, AdSERP, typed]`, gate 0.934750 reproduced; replaces the 08-18
+>    exposure ablation). Published Eq. 2 peripheral mass adds +0.008 fold
+>    AUC over position + dwell, but band height + total fixation time with
+>    no kernel add +0.019, and Eq. 2 adds +0.001 [−0.000, +0.003] on top of
+>    that control. The boundary-distance proposal adds +0.007 [+0.004,
+>    +0.010] beyond plain gaze distance. Over the cursor model + dwell both
+>    kernels add about +0.002 AUC and MRR@10 falls. Soft mass replacing
+>    binary dwell loses 0.076. buf500 only: the approach-excision condition
+>    has no post-fix equivalent, so "the increment grows under excision" is
+>    untested.
+>
 > 6. **Never-fixated results did not have high PAI availability**
 >    (`pai_unfixated_availability.md`, 2026-12-11, gate reproduces census
 >    mass on 34,317 rows). Over matched windows (fixations before the
