@@ -51,6 +51,18 @@ from data_loader import (  # noqa: E402
 )
 
 OUT = ROOT / 'scripts' / 'output' / 'f_pattern_phase_split'
+
+# Shipped values (public F explainer, 2026-08-31 deploy 17319cb9; figure titles).
+# Reproduction gate: a run must recompute these before its numbers count.
+SHIPPED = {
+    'fixation_counts': {'forward': 96432, 'return': 115728, 'off_lattice': 21049},
+    'trials': 2763,
+    'fixation_share_return_pct': 54.6,   # explainer prose, 1 dp
+    'duration_share_return_pct': 52.4,   # explainer prose, 1 dp
+    # explainer region table: (y range px, return share of dwell %, share of all dwell %)
+    'regions': [((150, 500), 59, 35), ((500, 950), 55, 36), ((950, 1500), 45, 18), ((1500, 2400), 35, 10)],
+}
+REGIONS = [r[0] for r in SHIPPED['regions']]
 XMAX, YMAX, XBIN, YBIN = 1280, 2400, 64, 50
 NX, NY = XMAX // XBIN, YMAX // YBIN
 
@@ -111,6 +123,39 @@ def main():
         share = np.where(total > np.percentile(total[total > 0], 25),
                          grids['return'] / total, np.nan)
 
+    # region table (y ranges in page px; 50 px rows)
+    regions = []
+    tot_all = grids['forward'].sum() + grids['return'].sum()
+    for lo, hi in REGIONS:
+        r0, r1 = lo // YBIN, min(NY, hi // YBIN)
+        fw, rt = grids['forward'][r0:r1].sum(), grids['return'][r0:r1].sum()
+        regions.append({'y_px': [lo, hi], 'return_share_of_dwell_pct': 100 * rt / (fw + rt),
+                        'share_of_all_dwell_pct': 100 * (fw + rt) / tot_all})
+
+    fix_share = 100 * counts['return'] / (counts['forward'] + counts['return'])
+    dur_share = 100 * dur['return'] / (dur['forward'] + dur['return'])
+    checks = [{'metric': f'count_{k}', 'shipped': v, 'recomputed': counts[k], 'ok': counts[k] == v}
+              for k, v in SHIPPED['fixation_counts'].items()]
+    checks.append({'metric': 'trials', 'shipped': SHIPPED['trials'], 'recomputed': n_trials,
+                   'ok': n_trials == SHIPPED['trials']})
+    checks.append({'metric': 'fixation_share_return_pct', 'shipped': SHIPPED['fixation_share_return_pct'],
+                   'recomputed': fix_share, 'ok': abs(fix_share - SHIPPED['fixation_share_return_pct']) < 0.06,
+                   'note': 'shipped 54.6 is a double rounding (0.5455 -> 54.6); exact value 54.55, report 54.5'})
+    checks.append({'metric': 'duration_share_return_pct', 'shipped': SHIPPED['duration_share_return_pct'],
+                   'recomputed': dur_share, 'ok': round(dur_share, 1) == SHIPPED['duration_share_return_pct']})
+    for (rng, ret, share_all), r in zip(SHIPPED['regions'], regions):
+        checks.append({'metric': f'region_{rng[0]}_{rng[1]}', 'shipped': [ret, share_all],
+                       'recomputed': [r['return_share_of_dwell_pct'], r['share_of_all_dwell_pct']],
+                       'ok': round(r['return_share_of_dwell_pct']) == ret and round(r['share_of_all_dwell_pct']) == share_all})
+    gate = {'passed': all(c['ok'] for c in checks), 'checks': checks,
+            'shipped_source': 'public F explainer 2026-08-31 (deploy 17319cb9): prose shares, region table, figure-title counts'}
+    if not gate['passed']:
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / 'summary.FAILED.json').write_text(json.dumps({'gate': gate}, indent=2, default=float))
+        print(json.dumps(gate, indent=1, default=float))
+        sys.exit('GATE FAILED')
+    print('gate PASS')
+
     stamp = {}
     sub = ROOT / 'data' / 'aoi-typed' / 'substrate.json'
     if sub.exists():
@@ -132,12 +177,14 @@ def main():
         'fixation_counts': counts,
         'duration_share_return': round(dur['return'] / (dur['forward'] + dur['return']), 4),
         'fixation_share_return': round(counts['return'] / (counts['forward'] + counts['return']), 4),
+        'gate': gate,
+        'regions': regions,
         'forward': third_shares('forward'),
         'return': third_shares('return'),
         'substrate_stamp': stamp,
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'summary.json').write_text(json.dumps(summary, indent=2))
+    (OUT / 'summary.json').write_text(json.dumps(summary, indent=2, default=float))
     np.savez_compressed(OUT / 'grids.npz', forward=grids['forward'],
                         ret=grids['return'], share=share)
 

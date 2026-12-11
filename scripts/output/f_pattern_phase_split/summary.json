@@ -1,0 +1,181 @@
+{
+  "experiment": "F-pattern decomposed: duration-weighted gaze density split forward-pass vs return (gaze_regression_label mechanism), AdSERP",
+  "regime_tag": "[LAB, AdSERP, typed_gapfill]",
+  "rank_type": "typed_gapfill",
+  "generated": "2026-12-11T22:40:23+00:00",
+  "class_definition": "RETURN = fixation position previously visited AND < max_seen rank (NB22 gaze_regression_label mechanism, per-fixation); FORWARD = everything else on the main-axis lattice. pos -1 (header/off-lattice) excluded from both.",
+  "population": {
+    "trials": 2763,
+    "excluded_alignment": 12
+  },
+  "fixation_counts": {
+    "forward": 96432,
+    "return": 115728,
+    "off_lattice": 21049
+  },
+  "duration_share_return": 0.5236,
+  "fixation_share_return": 0.5455,
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "metric": "count_forward",
+        "shipped": 96432,
+        "recomputed": 96432,
+        "ok": true
+      },
+      {
+        "metric": "count_return",
+        "shipped": 115728,
+        "recomputed": 115728,
+        "ok": true
+      },
+      {
+        "metric": "count_off_lattice",
+        "shipped": 21049,
+        "recomputed": 21049,
+        "ok": true
+      },
+      {
+        "metric": "trials",
+        "shipped": 2763,
+        "recomputed": 2763,
+        "ok": true
+      },
+      {
+        "metric": "fixation_share_return_pct",
+        "shipped": 54.6,
+        "recomputed": 54.547511312217196,
+        "ok": true,
+        "note": "shipped 54.6 is a double rounding (0.5455 -> 54.6); exact value 54.55, report 54.5"
+      },
+      {
+        "metric": "duration_share_return_pct",
+        "shipped": 52.4,
+        "recomputed": 52.36080893344194,
+        "ok": true
+      },
+      {
+        "metric": "region_150_500",
+        "shipped": [
+          59,
+          35
+        ],
+        "recomputed": [
+          58.94038644873141,
+          34.782820358733474
+        ],
+        "ok": true
+      },
+      {
+        "metric": "region_500_950",
+        "shipped": [
+          55,
+          36
+        ],
+        "recomputed": [
+          54.50536279224986,
+          36.443882567752276
+        ],
+        "ok": true
+      },
+      {
+        "metric": "region_950_1500",
+        "shipped": [
+          45,
+          18
+        ],
+        "recomputed": [
+          44.704461187231686,
+          18.35177024292165
+        ],
+        "ok": true
+      },
+      {
+        "metric": "region_1500_2400",
+        "shipped": [
+          35,
+          10
+        ],
+        "recomputed": [
+          34.86486984196449,
+          9.89892331662051
+        ],
+        "ok": true
+      }
+    ],
+    "shipped_source": "public F explainer 2026-08-31 (deploy 17319cb9): prose shares, region table, figure-title counts"
+  },
+  "regions": [
+    {
+      "y_px": [
+        150,
+        500
+      ],
+      "return_share_of_dwell_pct": 58.94038644873141,
+      "share_of_all_dwell_pct": 34.782820358733474
+    },
+    {
+      "y_px": [
+        500,
+        950
+      ],
+      "return_share_of_dwell_pct": 54.50536279224986,
+      "share_of_all_dwell_pct": 36.443882567752276
+    },
+    {
+      "y_px": [
+        950,
+        1500
+      ],
+      "return_share_of_dwell_pct": 44.704461187231686,
+      "share_of_all_dwell_pct": 18.35177024292165
+    },
+    {
+      "y_px": [
+        1500,
+        2400
+      ],
+      "return_share_of_dwell_pct": 34.86486984196449,
+      "share_of_all_dwell_pct": 9.89892331662051
+    }
+  ],
+  "forward": {
+    "left_third_share": 0.6842,
+    "mid_third_share": 0.2739,
+    "right_third_share": 0.0419,
+    "y_median": 712.0,
+    "y_iqr": [
+      395.0,
+      1113.0
+    ],
+    "duration_weighted_total_s": 22213.5
+  },
+  "return": {
+    "left_third_share": 0.6286,
+    "mid_third_share": 0.3136,
+    "right_third_share": 0.0578,
+    "y_median": 578.0,
+    "y_iqr": [
+      363.0,
+      887.0
+    ],
+    "duration_weighted_total_s": 24415.1
+  },
+  "substrate_stamp": {
+    "substrate_json": {
+      "substrate": "AllSERP v1.1.0 (post card-collision fix)",
+      "branch": "release/allserp-v1.1.0",
+      "substrate_commit": "ab657a63",
+      "typed_maps_content_hash": "2cb789eb8febd234",
+      "hash_method": "sha256 over sorted(data/aoi-typed/p*.json), updating basename bytes then file bytes per file; first 16 hex chars of the digest",
+      "n_trial_maps": 2776,
+      "exclusion_list": "alignment-exclusions.json",
+      "n_excluded": 12,
+      "corpus_trials": 2764,
+      "generated": "2026-08-30",
+      "note": "Consumers pin substrate identity by (branch, substrate_commit, typed_maps_content_hash) and must re-read the exclusion list \u2014 membership changed from the earlier 14-trial list on 2026-08-30 (+p018-b3-t1, net 12)."
+    },
+    "allserp_git_sha": "1a3f4796d0a6"
+  }
+}
