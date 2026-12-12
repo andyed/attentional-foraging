@@ -227,6 +227,47 @@ def main():
         fontsize=11, color='#1a1a1a')
     fig.tight_layout(rect=[0, 0, 1, 0.90])
     fig.savefig(OUT / 'f_pattern_phase_split.png', facecolor=fig.get_facecolor())
+
+    # ---- paper figure: same grids, axes in degrees of visual angle ----------
+    # Page distances converted at the Dell 1707FP pitch and an assumed 65 cm
+    # (Duchowski: degrees, not pixels). Linear px->deg is exact enough here:
+    # each panel shows layout distance, not eccentricity from a fixation.
+    PXD = 65 * np.tan(np.radians(1)) / 0.0264          # ~43 px per degree
+    # The last row collects every fixation below YMAX (clamped index): drop it
+    # here so the clamp does not draw a false bright band at the page bottom.
+    ext = [0, XMAX / PXD, (YMAX - YBIN) / PXD, 0]
+    ink = '#1a1a1a'
+    figd, axd = plt.subplots(1, 3, figsize=(7.0, 4.6), dpi=300, sharey=True)
+    figd.patch.set_facecolor('white')
+    panels = [
+        (grids['forward'][:-1], 'inferno', vmax,
+         f"A. Forward pass\n{counts['forward']:,} fixations"),
+        (grids['return'][:-1], 'inferno', vmax,
+         f"B. Returns to results passed\n{counts['return']:,} fixations"),
+        (share[:-1], 'coolwarm', 1.0, 'C. Share of dwell\nthat is returns'),
+    ]
+    for i, (ax, (data, cmap, vmx, title)) in enumerate(zip(axd, panels)):
+        im = ax.imshow(data, extent=ext, aspect='equal', cmap=cmap, vmin=0,
+                       vmax=vmx, interpolation='nearest')
+        ax.set_title(title, fontsize=8, color=ink, loc='left')
+        ax.set_xlabel('page x (deg)', fontsize=7.5, color=ink)
+        ax.tick_params(labelsize=6.5, colors=ink)
+        ax.set_xticks([0, 10, 20, 29])
+        cb = figd.colorbar(im, ax=ax, orientation='horizontal', fraction=0.04,
+                           pad=0.11)
+        cb.set_label('dwell (s per cell)' if i < 2 else 'return share',
+                     fontsize=6.5, color=ink)
+        cb.ax.tick_params(labelsize=6, colors=ink)
+    axd[0].set_ylabel('page y (deg from top)', fontsize=7.5, color=ink)
+    figd.text(0.01, 0.985,
+              f'Where gaze falls on the forward pass and on returns ({n_trials:,} trials)',
+              fontsize=8.5, color=ink, ha='left', va='top', weight='bold')
+    figd.text(0.01, 0.945,
+              f'Cells {XBIN / PXD:.1f}\u00b0 \u00d7 {YBIN / PXD:.1f}\u00b0; '
+              f'{PXD:.0f} px/\u00b0 at 65 cm. C masks cells with little dwell.',
+              fontsize=6.5, color=ink, ha='left', va='top')
+    figd.tight_layout(rect=[0, 0, 1, 0.91])
+    figd.savefig(OUT / 'f_pattern_phase_split_deg.png', facecolor='white')
     print(json.dumps({k: summary[k] for k in
                       ('population', 'fixation_counts', 'duration_share_return',
                        'fixation_share_return', 'forward', 'return')}, indent=1))
