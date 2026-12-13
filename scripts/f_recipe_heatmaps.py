@@ -116,24 +116,24 @@ def main():
         print(arrival[-1])
 
     # ── figure ─────────────────────────────────────────────────────────────
-    fig, axes = plt.subplots(1, 4, figsize=(10, 4.6), sharey=True)
+    # Axes in degrees of visual angle at the assumed 65 cm (Duchowski: degrees, not
+    # pixels); equal aspect so the page keeps its true proportions. Sized for a
+    # full-width two-column figure.
+    PXD = 65 * np.tan(np.radians(1)) / fs.PITCH_CM          # ~43 px per degree
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 2.95), sharey=True)
     panels = []
     for ax, (title, lo, hi, note) in zip(axes, WINDOWS):
         g, n = heat(trials, lo, hi)
-        ax.imshow(g, cmap=CLASSIC, extent=[0, W, H, 0], aspect='auto', vmin=0, vmax=1,
+        ax.imshow(g, cmap=CLASSIC, extent=[0, W / PXD, H / PXD, 0], aspect='equal', vmin=0, vmax=1,
                   interpolation='bilinear')
-        ax.set_title(title, fontsize=9.5, fontweight='bold', color=fs.INK)
-        ax.text(W / 2, H - 40, note, ha='center', va='bottom', fontsize=8, color=fs.INK)
-        ax.set_xticks([0, 640, 1280])
-        ax.tick_params(colors=fs.INK, labelsize=7.5)
-        ax.set_xlabel('Page x (px)', fontsize=8, color=fs.INK)
+        ax.set_title(title, fontsize=7.5, fontweight='bold', color=fs.INK, loc='left')
+        ax.text(W / PXD / 2, H / PXD - 1, note, ha='center', va='bottom', fontsize=6.2, color=fs.INK)
+        ax.set_xticks([0, 10, 20, 29])
+        ax.set_yticks([0, 10, 20, 30])
+        ax.tick_params(colors=fs.INK, labelsize=6.5)
+        ax.set_xlabel('page x (deg)', fontsize=7, color=fs.INK)
         panels.append({'panel': title, 'fix_lo': lo + 1, 'fix_hi': hi, 'n_fixations': n})
-    axes[0].set_ylabel('Page y (px)', fontsize=8, color=fs.INK)
-    fig.text(0.5, -0.03,
-             f'[LAB, AdSERP] {len(trials):,} trials, page coordinates. Fixation duration summed, '
-             f'smoothed at ≈1° (65 cm), each panel scaled to its own maximum, '
-             f'cells under {FLOOR:.0%} of the maximum blank.',
-             ha='center', fontsize=7, color=fs.INK)
+    axes[0].set_ylabel('page y (deg from top)', fontsize=7, color=fs.INK)
     plt.tight_layout()
     path = fs.SITE / 'f-recipe-heatmaps.png'
     fig.savefig(path, dpi=200, bbox_inches='tight', facecolor=fs.BG)

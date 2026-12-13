@@ -247,6 +247,46 @@ def forward_scan():
     return n, pd.DataFrame(out)
 
 
+def transitions(A, PXD):
+    """Does a narrower forward look make the move to the next result easier?
+    Pairs each forward first look with a forward first look at the next rank that
+    is the very next result entered. Exit saccade = last fixation of the look to the
+    first fixation of the next; gap = time between them (often includes fixations
+    outside any box). Within-trial (demeaned, trials with >= 2 pairs), pid-clustered.
+    Order and depth cannot be separated here: for adjacent pairs they move together."""
+    A = A.sort_values(['trial', 'order'])
+    N = A.groupby('trial').shift(-1)
+    ok = (N.order == A.order + 1) & (N.slot == A.slot + 1)
+    P, Nn = A[ok].copy(), N[ok]
+    P['last_dx'] = (P.x1 - P.box_x) / PXD
+    P['exit_amp'] = np.hypot(Nn.x0 - P.x1, Nn.y0 - P.y1) / PXD
+    P['exit_dy'] = (Nn.y0 - P.y1) / PXD
+    P['gap_ms'] = Nn.t0 - P.t1
+    P['box_gap'] = (Nn.box_y - (P.box_y + P.box_h)) / PXD
+    P['next_land_dx'] = (Nn.x0 - Nn.box_x) / PXD
+    P = P[(P.gap_ms >= 0) & (P.gap_ms < 2000)]
+    W = P[P.groupby('trial').trial.transform('size') >= 2].copy()
+    cols = ['last_dx', 'exit_amp', 'exit_dy', 'gap_ms', 'box_gap', 'next_land_dx', 'order']
+    W[cols] = W[cols] - W.groupby('trial')[cols].transform('mean')
+
+    def est(form, t):
+        m = smf.ols(form, W).fit(cov_type='cluster', cov_kwds={'groups': W['pid']})
+        return [float(m.params[t]), float(m.params[t] - 1.96 * m.bse[t]), float(m.params[t] + 1.96 * m.bse[t])]
+    return {
+        'n_pairs': int(len(P)), 'n_trials': int(P.trial.nunique()), 'n_pairs_within': int(len(W)),
+        'median': {k: float(P[k].median()) for k in ['last_dx', 'exit_amp', 'gap_ms', 'box_gap', 'next_land_dx']},
+        'share_gap_under_100ms': float((P.gap_ms < 100).mean()),
+        'within_trial': {
+            'order_to_exit_x_deg': est('last_dx ~ order - 1', 'order'),
+            'order_to_exit_saccade_deg': est('exit_amp ~ order + box_gap - 1', 'order'),
+            'order_to_gap_ms_given_spacing': est('gap_ms ~ order + box_gap + exit_dy - 1', 'order'),
+            'exit_x_to_next_landing_x': est('next_land_dx ~ last_dx - 1', 'last_dx'),
+            'exit_x_to_gap_ms_given_spacing': est('gap_ms ~ last_dx + box_gap + exit_dy - 1', 'last_dx'),
+            'exit_x_to_gap_ms_given_spacing_order': est('gap_ms ~ last_dx + order + box_gap + exit_dy - 1', 'last_dx'),
+        },
+    }
+
+
 def first_look_detail():
     """Forward first visits to ORGANIC results: where the look lands inside the box,
     how far right it reaches, and whether it changes with the number of results
@@ -304,8 +344,12 @@ def first_look_detail():
                     d['dy_px'].append(f['y'] - c['y'])
                 d['reach_deg'].append((max(f['x'] for f in r) - c['x']) / PXD)
                 d['box_w_deg'].append(c['width'] / PXD)
-                if clicked is not None and p != clicked and p >= 1:
+                if clicked is not None:
                     model.append({'trial': tid, 'pid': tid.split('-')[0], 'slot': p, 'order': k,
+                                  'in_model': int(p != clicked and p >= 1),
+                                  'x0': r[0]['x'], 'y0': r[0]['y'], 'x1': r[-1]['x'], 'y1': r[-1]['y'],
+                                  't0': r[0]['t'], 't1': r[-1]['t'] + r[-1]['d'],
+                                  'box_x': c['x'], 'box_y': c['y'], 'box_h': c['height'],
                                   'after_choice': int(clicked in visited),
                                   'reach_deg': (max(f['x'] for f in r) - c['x']) / PXD,
                                   'log_nfix': math.log(len(r)), 'log_dwell': math.log(sum(f['d'] for f in r)),
@@ -323,7 +367,8 @@ def first_look_detail():
                         'x_from_box_left_deg_iqr': [float(np.percentile(dx, 25)), float(np.percentile(dx, 75))],
                         'y_from_box_top_px_median': float(np.median(dy)), 'share_fix_top_25px': float(np.mean(dy < 25)),
                         'rightmost_reach_deg_median': float(np.median(d['reach_deg']))})
-    M = pd.DataFrame(model)
+    ALL = pd.DataFrame(model)
+    M = ALL[ALL.in_model == 1].copy()
     models = {}
     for y in ['reach_deg', 'log_nfix', 'log_dwell', 'log_fixms']:
         m = smf.ols(f'{y} ~ order + after_choice + C(slot) + C(pid)', M).fit(
@@ -333,15 +378,23 @@ def first_look_detail():
         cols = [y, 'order', 'after_choice'] + [f's{j}' for j in range(1, N_SLOT)]
         for j in range(1, N_SLOT):
             W[f's{j}'] = (W.slot == j).astype(float)
+        cols = cols + ['slot']
         W[cols] = W[cols] - W.groupby('trial')[cols].transform('mean')
         mw = smf.ols(f'{y} ~ order + after_choice + ' + ' + '.join(f's{j}' for j in range(2, N_SLOT)) + ' - 1', W).fit(
             cov_type='cluster', cov_kwds={'groups': W['pid']})
+        mo = smf.ols(f'{y} ~ order + after_choice - 1', W).fit(cov_type='cluster', cov_kwds={'groups': W['pid']})
+        ms = smf.ols(f'{y} ~ slot + after_choice - 1', W).fit(cov_type='cluster', cov_kwds={'groups': W['pid']})
+        ci = lambda mm, t: [float(mm.params[t]), float(mm.params[t] - 1.96 * mm.bse[t]), float(mm.params[t] + 1.96 * mm.bse[t])]
+        models[y + '_within_no_slot_dummies'] = {'order': ci(mo, 'order'), 'slot_alone': ci(ms, 'slot')}
         models[y] = {t: {'between_trials_pid_fe': [float(m.params[t]), float(m.params[t] - 1.96 * m.bse[t]), float(m.params[t] + 1.96 * m.bse[t])],
                          'within_trial': [float(mw.params[t]), float(mw.params[t] - 1.96 * mw.bse[t]), float(mw.params[t] + 1.96 * mw.bse[t])]}
                      for t in ['order', 'after_choice']}
+        models[y]['note'] = ('within_trial order here is conditional on slot dummies: it identifies only the '
+                             'skip contrast (slot - order). Use <y>_within_no_slot_dummies for the order slope.')
         models[y]['n_rows'] = int(m.nobs)
         models[y]['n_rows_within'] = int(mw.nobs)
-    return {'by_slot': by_slot, 'models': models,
+    trans = transitions(ALL, PXD)
+    return {'by_slot': by_slot, 'models': models, 'transitions': trans,
             'definition': 'forward first visit to an organic box; model rows exclude the clicked result and slot 0; '
                           'order = results already entered; after_choice = clicked result already visited; '
                           'within_trial = outcome and predictors demeaned by trial'}
@@ -419,9 +472,12 @@ def main():
         print('forward', {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
 
     fl = first_look_detail()
+    print('transitions', json.dumps(fl['transitions']))
     for r in fl['by_slot']:
         print('first-look', {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
-    for y, v in fl['models'].items():
+    for y in ['reach_deg', 'log_nfix', 'log_dwell', 'log_fixms']:
+        v = fl['models'][y]
+        print('first-look within, no slot dummies', y, fl['models'][y + '_within_no_slot_dummies'])
         print('first-look model', y, {t: [[round(x, 3) for x in v[t][w]] for w in v[t]] for t in ('order', 'after_choice')}, v['n_rows'], v['n_rows_within'])
 
     corr = known[['slot', 'top_px', 'height_px', 'visible_at_load']].corr().round(3).to_dict()

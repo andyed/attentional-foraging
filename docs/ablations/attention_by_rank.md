@@ -105,7 +105,7 @@ the all-gaze measures comes from returns, which go mostly to the top results.
 Forward-only is a filter on the scan, not a full account of attention: returns
 are most of the fixations on the top slots and most of what an F heatmap shows.
 
-### Where the first look lands (organic results only; scratch, not yet in the producer)
+### Where the first look lands (organic results only; `first_look_detail()`, gated run 2026-12-13)
 
 Forward first visits to organic boxes (box 13.6° wide at 65 cm). Fixation
 position inside the box:
@@ -121,3 +121,44 @@ So "the same first look" holds for time and fixation count only. The look sits
 in the left fifth of the result at every rank, and how far right it gets
 shrinks from about 5° to about 3°. It is a glance at the start of the result's
 lines, not a read of them, at every rank.
+
+### Narrowing within a trial, and the move to the next result (2026-12-13)
+
+[LAB, AdSERP, typed_gapfill containment; forward first looks at organic results,
+clicked result and slot 0 excluded; outcome and predictors demeaned by trial,
+participant-clustered 95% CI.]
+
+Correction: the 2026-12-12 within-trial figures (reach −0.89°, fixations +13%,
+dwell +21% per result already entered) controlled for slot. Within a trial, results
+already entered and slot correlate at r = 0.96, so that coefficient measured only
+the skip contrast (slot minus results entered), not the effect of entering more
+results. Without slot dummies:
+
+| per result already entered | estimate [95% CI] |
+|---|---|
+| rightmost reach | −0.30° [−0.41, −0.19] |
+| fixations | −1.3% [−3.1, +0.4] |
+| dwell | +0.3% [−2.0, +2.5] |
+| mean fixation duration | +1.6% [+0.6, +2.6] |
+
+Later looks get narrower; their length does not change.
+
+Transition test (Andy's hypothesis: a narrower look makes the saccade to the next
+result easier). 2,675 cases where a forward first look is followed directly by one at
+the next rank (1,460 trials):
+
+| within trial | estimate [95% CI] |
+|---|---|
+| exit x in box, per result entered | −0.21° [−0.32, −0.09] |
+| exit saccade size, per result entered (given box spacing) | −0.28° [−0.37, −0.19] |
+| time to next look, per result entered (given spacing, vertical distance) | −25 ms [−45, −6] |
+| next look's landing x, per degree of exit x | +0.30 [+0.22, +0.38] |
+| time to next look, per degree of exit x (given spacing, vertical distance) | +8 ms [−3, +18] |
+
+Medians: exit 2.4° from the box's left edge, exit saccade 3.3°, time to next look
+335 ms (20% under 100 ms, so the gap usually holds fixations outside any box).
+Geometry supports the hypothesis: narrower looks end further left and the next look
+starts where the last ended. The hand-off also gets faster, but exit position does
+not measurably carry that speed-up, and a 0.3° shorter saccade saves about 1 ms of
+movement. For consecutive results, entry order and page depth cannot be separated.
+

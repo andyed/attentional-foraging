@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T22:48:07.182560+00:00",
+  "generated_utc": "2026-12-13T21:31:29.482164+00:00",
   "producer": "scripts/attention_by_rank.py",
   "regime": "[LAB, AdSERP, typed_gapfill]; gate [LAB, AdSERP, typed]",
   "gate": {
@@ -3276,6 +3276,18 @@
       }
     ],
     "models": {
+      "reach_deg_within_no_slot_dummies": {
+        "order": [
+          -0.2975796008691292,
+          -0.4070198324508861,
+          -0.18813936928737235
+        ],
+        "slot_alone": [
+          -0.2012728233557425,
+          -0.29056327530729764,
+          -0.11198237140418736
+        ]
+      },
       "reach_deg": {
         "order": {
           "between_trials_pid_fe": [
@@ -3301,8 +3313,21 @@
             0.4945593496789796
           ]
         },
+        "note": "within_trial order here is conditional on slot dummies: it identifies only the skip contrast (slot - order). Use <y>_within_no_slot_dummies for the order slope.",
         "n_rows": 6723,
         "n_rows_within": 6192
+      },
+      "log_nfix_within_no_slot_dummies": {
+        "order": [
+          -0.013188017535693453,
+          -0.030558023693324887,
+          0.00418198862193798
+        ],
+        "slot_alone": [
+          -0.02510009533580177,
+          -0.04057124248963294,
+          -0.009628948181970605
+        ]
       },
       "log_nfix": {
         "order": {
@@ -3329,8 +3354,21 @@
             -0.01744796648419636
           ]
         },
+        "note": "within_trial order here is conditional on slot dummies: it identifies only the skip contrast (slot - order). Use <y>_within_no_slot_dummies for the order slope.",
         "n_rows": 6723,
         "n_rows_within": 6192
+      },
+      "log_dwell_within_no_slot_dummies": {
+        "order": [
+          0.002656558428165469,
+          -0.0197983439942187,
+          0.025111460850549636
+        ],
+        "slot_alone": [
+          -0.01727458225790569,
+          -0.03508822796188525,
+          0.0005390634460738716
+        ]
       },
       "log_dwell": {
         "order": {
@@ -3357,8 +3395,21 @@
             0.039265809273609675
           ]
         },
+        "note": "within_trial order here is conditional on slot dummies: it identifies only the skip contrast (slot - order). Use <y>_within_no_slot_dummies for the order slope.",
         "n_rows": 6723,
         "n_rows_within": 6192
+      },
+      "log_fixms_within_no_slot_dummies": {
+        "order": [
+          0.01584457596385892,
+          0.005660299932349967,
+          0.02602885199536787
+        ],
+        "slot_alone": [
+          0.007825513077896066,
+          -0.000680294636553563,
+          0.016331320792345692
+        ]
       },
       "log_fixms": {
         "order": {
@@ -3385,8 +3436,54 @@
             0.08913150098447045
           ]
         },
+        "note": "within_trial order here is conditional on slot dummies: it identifies only the skip contrast (slot - order). Use <y>_within_no_slot_dummies for the order slope.",
         "n_rows": 6723,
         "n_rows_within": 6192
+      }
+    },
+    "transitions": {
+      "n_pairs": 2675,
+      "n_trials": 1460,
+      "n_pairs_within": 1932,
+      "median": {
+        "last_dx": 2.3969026936165356,
+        "exit_amp": 3.3182867208181834,
+        "gap_ms": 335.0,
+        "box_gap": 0.04654179987604924,
+        "next_land_dx": 2.2107354941123387
+      },
+      "share_gap_under_100ms": 0.20373831775700935,
+      "within_trial": {
+        "order_to_exit_x_deg": [
+          -0.20539279940506605,
+          -0.3184571156824826,
+          -0.09232848312764952
+        ],
+        "order_to_exit_saccade_deg": [
+          -0.27975176251417205,
+          -0.36534033233796454,
+          -0.19416319269037957
+        ],
+        "order_to_gap_ms_given_spacing": [
+          -25.335018321154042,
+          -44.94039050472887,
+          -5.729646137579216
+        ],
+        "exit_x_to_next_landing_x": [
+          0.2957165047764625,
+          0.2162084089203058,
+          0.3752246006326192
+        ],
+        "exit_x_to_gap_ms_given_spacing": [
+          7.798565388674663,
+          -2.5579656358735123,
+          18.15509641322284
+        ],
+        "exit_x_to_gap_ms_given_spacing_order": [
+          6.247793763019677,
+          -4.377391582916292,
+          16.872979108955647
+        ]
       }
     },
     "definition": "forward first visit to an organic box; model rows exclude the clicked result and slot 0; order = results already entered; after_choice = clicked result already visited; within_trial = outcome and predictors demeaned by trial"

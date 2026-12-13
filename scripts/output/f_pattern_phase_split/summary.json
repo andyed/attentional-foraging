@@ -2,7 +2,7 @@
   "experiment": "F-pattern decomposed: duration-weighted gaze density split forward-pass vs return (gaze_regression_label mechanism), AdSERP",
   "regime_tag": "[LAB, AdSERP, typed_gapfill]",
   "rank_type": "typed_gapfill",
-  "generated": "2026-12-11T22:40:23+00:00",
+  "generated": "2026-12-12T12:56:54+00:00",
   "class_definition": "RETURN = fixation position previously visited AND < max_seen rank (NB22 gaze_regression_label mechanism, per-fixation); FORWARD = everything else on the main-axis lattice. pos -1 (header/off-lattice) excluded from both.",
   "population": {
     "trials": 2763,
@@ -176,6 +176,6 @@
       "generated": "2026-08-30",
       "note": "Consumers pin substrate identity by (branch, substrate_commit, typed_maps_content_hash) and must re-read the exclusion list \u2014 membership changed from the earlier 14-trial list on 2026-08-30 (+p018-b3-t1, net 12)."
     },
-    "allserp_git_sha": "1a3f4796d0a6"
+    "allserp_git_sha": "175059928995"
   }
 }
