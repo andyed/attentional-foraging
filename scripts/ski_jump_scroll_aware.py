@@ -26,7 +26,7 @@ from pathlib import Path
 import polars as pl
 
 import sys
-sys.path.insert(0, str(Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "notebooks-v2")))
 
 from data_loader import (
     get_trial_ids,
@@ -37,7 +37,7 @@ from data_loader import (
     count_organic_ranks,
 )
 
-OUT = Path("/Users/andyed/Documents/dev/attentional-foraging/scripts/output/ski_jump_scroll_aware")
+OUT = (Path(__file__).resolve().parents[1] / "scripts/output/ski_jump_scroll_aware")
 OUT.mkdir(parents=True, exist_ok=True)
 
 

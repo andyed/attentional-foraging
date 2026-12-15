@@ -49,7 +49,7 @@ from sklearn.metrics import (
 
 warnings.filterwarnings('ignore', category=UserWarning)
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 FEAT = ROOT / 'AdSERP/data/adsight-noticed-features-typed-gapfill.json'
 OUT_DIR = ROOT / 'scripts/output/adsight_noticed_replication'
 OUT_DIR.mkdir(parents=True, exist_ok=True)

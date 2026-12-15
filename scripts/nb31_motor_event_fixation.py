@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import mannwhitneyu, wilcoxon
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "notebooks-v2"))
 from data_loader import (
     get_trial_ids, get_trial_meta, load_fixations, load_mouse_events,

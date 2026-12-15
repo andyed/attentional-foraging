@@ -54,7 +54,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from scipy.stats import wilcoxon
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "AdSERP/data"
 REG_CACHE = ROOT / "scripts/output/approach_threshold_sensitivity/regression_labels_cache_organic.json"
 OUT_PATH = ROOT / "scripts/output/paper-output/diagnostic_ceiling.json"

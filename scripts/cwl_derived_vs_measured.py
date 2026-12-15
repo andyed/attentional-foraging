@@ -62,7 +62,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'notebooks-v2'))
 import data_loader as dl  # noqa: E402
 

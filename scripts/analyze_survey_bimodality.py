@@ -33,7 +33,7 @@ import polars as pl
 from scipy import stats
 from sklearn.mixture import GaussianMixture
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 PER_TRIAL = ROOT / "scripts/output/survey_vs_ads/per_trial.csv"
 PANEL = ROOT / "notebooks-v2/nb11_participant_panel.json"
 CHATTY = ROOT / "notebooks-v2/chattiness_per_participant.json"

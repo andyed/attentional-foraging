@@ -28,7 +28,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "AdSERP/data"
 TYPED_BUF500 = DATA / "cursor-approach-features-typed-buf500.json"
 TYPED_NOBUF = DATA / "cursor-approach-features-typed.json"

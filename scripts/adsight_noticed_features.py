@@ -18,7 +18,7 @@ Schema per record:
   trial_cursor_path_px, trial_duration_ms, n_aois_on_trial.
 
 Run:
-  /Users/andyed/Documents/dev/attentional-foraging/.venv/bin/python \
+  .venv/bin/python \
     scripts/adsight_noticed_features.py
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'notebooks-v2'))
 
 from data_loader import (  # noqa: E402

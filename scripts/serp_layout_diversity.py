@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 AOI_DIR = ROOT / "data/aoi-typed-gapfill"
 OUT = ROOT / "scripts/output/serp_layout_diversity/summary.json"
 

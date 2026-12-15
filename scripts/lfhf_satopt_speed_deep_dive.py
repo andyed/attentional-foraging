@@ -34,7 +34,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy import stats
 
-REPO = Path("/Users/andyed/Documents/dev/attentional-foraging")
+REPO = Path(__file__).resolve().parents[1]
 LFHF_JSON = REPO / "AdSERP/data/butterworth-lfhf-by-position.json"
 TRAITS_CSV = REPO / "scripts/output/survey_bimodality/per_participant_with_traits.csv"
 CHATTINESS_JSON = REPO / "notebooks-v2/chattiness_per_participant.json"

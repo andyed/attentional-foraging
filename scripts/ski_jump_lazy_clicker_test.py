@@ -26,7 +26,7 @@ from collections import Counter
 
 import numpy as np
 
-sys.path.insert(0, str(Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "notebooks-v2")))
 from data_loader import (
     get_trial_ids,
     get_trial_meta,
@@ -36,11 +36,11 @@ from data_loader import (
     organic_rank_band_tops,
 )
 
-OUT = Path("/Users/andyed/Documents/dev/attentional-foraging/scripts/output/ski_jump_lazy")
+OUT = (Path(__file__).resolve().parents[1] / "scripts/output/ski_jump_lazy")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Load LHIPA cache
-LHIPA_PATH = Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2/lhipa_per_trial.json")
+LHIPA_PATH = (Path(__file__).resolve().parents[1] / "notebooks-v2/lhipa_per_trial.json")
 with open(LHIPA_PATH) as f:
     lhipa_cache = json.load(f)
 

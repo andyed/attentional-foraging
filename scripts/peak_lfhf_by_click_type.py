@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 LFHF = ROOT / 'AdSERP/data/butterworth-lfhf-by-position-organic.json'
 FEAT = ROOT / 'AdSERP/data/cursor-approach-features-organic.json'
 REG = ROOT / 'scripts/output/approach_threshold_sensitivity/regression_labels_cache_organic.json'
