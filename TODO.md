@@ -10,8 +10,7 @@ bottom of this file.
 
 ## Public F explainer is offline (2026-12-11)
 
-Removed from gh-pages (`explainer/`) pending the SIGIR '27 short paper, which is
-double-anonymous. Do not redeploy `site/explainer/` (the build preserves that folder
+Removed from gh-pages (`explainer/`) pending a paper decision. Do not redeploy `site/explainer/` (the build preserves that folder
 locally) until Andy decides. The rewritten source is `docs/drafts/f-explainer.md`.
 A Substack newsletter linked the page in April 2026; there is no Wayback copy.
 
