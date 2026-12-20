@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-sys.path.insert(0, str(Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "notebooks-v2")))
 from data_loader import (
     load_fixations,
     get_trial_meta,
@@ -47,7 +47,7 @@ from data_loader import (
     assign_fixation_to_position,
 )
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 FEATURES = ROOT / "AdSERP/data/cursor-approach-features.json"
 OUT = ROOT / "scripts/output/approach_threshold_sensitivity"
 OUT.mkdir(parents=True, exist_ok=True)

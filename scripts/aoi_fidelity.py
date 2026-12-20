@@ -42,7 +42,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.async_api import async_playwright
 
-ROOT = Path(os.environ.get('AF_ROOT', '/Users/andyed/Documents/dev/attentional-foraging'))
+ROOT = Path(os.environ.get('AF_ROOT', str(Path(__file__).resolve().parents[1])))
 SERPS_CACHED = ROOT / 'AdSERP/data/serps-cached'
 SERPS = ROOT / 'AdSERP/data/serps'
 SHOTS = ROOT / 'AdSERP/data/full-page-screenshots'

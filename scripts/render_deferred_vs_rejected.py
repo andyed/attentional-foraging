@@ -35,10 +35,10 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-sys.path.insert(0, str(Path("/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "notebooks-v2")))
 from data_loader import load_fixations, load_mouse_events
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 
 def resolve_inputs(attribution: str) -> tuple[Path, Path, str]:
     """Return (features_path, reg_cache_path, output_suffix) for the chosen attribution.

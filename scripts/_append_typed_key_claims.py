@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-NB_DIR = Path('/Users/andyed/Documents/dev/attentional-foraging/notebooks-v2')
+NB_DIR = (Path(__file__).resolve().parents[1] / "notebooks-v2")
 
 # Per-notebook claim-scraper rules: (claim_label, regex, group_to_extract).
 # `extract` is a list of regex captures from cell stdout that map to claim lines.

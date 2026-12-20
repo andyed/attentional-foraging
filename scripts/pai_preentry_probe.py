@@ -61,7 +61,7 @@ import numpy as np
 from scipy import stats
 from sklearn.metrics import roc_auc_score
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "notebooks-v2"))
 sys.path.insert(0, str(ROOT / "scripts"))
 

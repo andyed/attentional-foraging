@@ -26,7 +26,7 @@ Outputs to plots-v1/:
   plot_lfhf_exploratory_infographic.png
 
 Run:
-  /Users/andyed/Documents/dev/attentional-foraging/.venv/bin/python \
+  .venv/bin/python \
     scripts/regenerate_lfhf_plots.py
 """
 
@@ -42,7 +42,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.stats import spearmanr
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 LFHF_JSON = ROOT / "AdSERP/data/butterworth-lfhf-by-position.json"
 CHATTY_JSON = ROOT / "notebooks-v2/chattiness_per_participant.json"
 OUT_DIR = ROOT / "plots-v1"

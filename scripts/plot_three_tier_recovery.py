@@ -26,9 +26,9 @@ from sklearn.model_selection import LeaveOneGroupOut
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, "/Users/andyed/Documents/dev/muriel")  # package root; the ~/.claude/skills/muriel symlink points at the plugin skill dir since 2026-08-07
+sys.path.insert(0, str(Path(__file__).resolve().parents[1].parent / "muriel"))  # package root; the ~/.claude/skills/muriel symlink points at the plugin skill dir since 2026-08-07
 from muriel.provenance import stamp_savefig  # noqa: E402
 from cursor_arc_prevalence import visit_counts_for_trial  # noqa: E402
 from nb22_revisit_count import count_revisits_per_trial  # noqa: E402

@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 
 # ── Paths ─────────────────────────────────────────────────────────
-REPO = Path("/Users/andyed/Documents/dev/attentional-foraging")
+REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / "AdSERP" / "data"
 OUT = REPO / "scripts" / "output" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)

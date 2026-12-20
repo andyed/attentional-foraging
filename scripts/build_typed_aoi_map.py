@@ -43,7 +43,7 @@ from pathlib import Path
 # AF_ROOT lets a git worktree build into its own tree instead of writing
 # back into the main checkout's data/aoi-typed{,-gapfill}.
 ROOT = Path(os.environ.get('AF_ROOT',
-                           '/Users/andyed/Documents/dev/attentional-foraging'))
+                           str(Path(__file__).resolve().parents[1])))
 HTML_TYPES = ROOT / 'data/aoi-html-types'
 GEOMETRY = ROOT / 'data/aoi-html-geometry'
 AD_BBOX = ROOT / 'AdSERP/data/ad-boundary-data'

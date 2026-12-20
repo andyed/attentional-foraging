@@ -1,0 +1,235 @@
+{
+  "organic_result": [
+    {
+      "position": 1,
+      "location": {
+        "x": 162,
+        "y": 509
+      },
+      "size": {
+        "height": 105,
+        "width": 586
+      }
+    },
+    {
+      "position": 2,
+      "location": {
+        "x": 162,
+        "y": 645
+      },
+      "size": {
+        "height": 85,
+        "width": 586
+      }
+    },
+    {
+      "position": 3,
+      "location": {
+        "x": 162,
+        "y": 765
+      },
+      "size": {
+        "height": 81,
+        "width": 586
+      }
+    },
+    {
+      "position": 4,
+      "location": {
+        "x": 162,
+        "y": 880
+      },
+      "size": {
+        "height": 81,
+        "width": 586
+      }
+    },
+    {
+      "position": 5,
+      "location": {
+        "x": 162,
+        "y": 996
+      },
+      "size": {
+        "height": 203,
+        "width": 586
+      }
+    },
+    {
+      "position": 6,
+      "location": {
+        "x": 162,
+        "y": 1232
+      },
+      "size": {
+        "height": 323,
+        "width": 586
+      }
+    },
+    {
+      "position": 7,
+      "location": {
+        "x": 162,
+        "y": 1587
+      },
+      "size": {
+        "height": 84,
+        "width": 586
+      }
+    },
+    {
+      "position": 8,
+      "location": {
+        "x": 162,
+        "y": 1702
+      },
+      "size": {
+        "height": 85,
+        "width": 586
+      }
+    }
+  ],
+  "widget": [
+    {
+      "position": 1,
+      "location": {
+        "x": 162,
+        "y": 2493
+      },
+      "size": {
+        "height": 94,
+        "width": 586
+      },
+      "reason": "below_widget_y_floor"
+    }
+  ],
+  "native_ad": [
+    {
+      "location": {
+        "x": 162,
+        "y": 1818
+      },
+      "size": {
+        "height": 69,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 1913
+      },
+      "size": {
+        "height": 89,
+        "width": 540
+      }
+    },
+    {
+      "location": {
+        "x": 162,
+        "y": 2028
+      },
+      "size": {
+        "height": 69,
+        "width": 540
+      }
+    }
+  ],
+  "dd_top": [
+    {
+      "location": {
+        "x": 162,
+        "y": 158
+      },
+      "size": {
+        "height": 335,
+        "width": 586
+      }
+    }
+  ],
+  "dd_right": [],
+  "dd_top_cell": [
+    {
+      "position": 1,
+      "location": {
+        "x": 281,
+        "y": 158
+      },
+      "size": {
+        "height": 335,
+        "width": 110
+      }
+    },
+    {
+      "position": 2,
+      "location": {
+        "x": 391,
+        "y": 158
+      },
+      "size": {
+        "height": 335,
+        "width": 128
+      }
+    },
+    {
+      "position": 3,
+      "location": {
+        "x": 519,
+        "y": 158
+      },
+      "size": {
+        "height": 335,
+        "width": 110
+      }
+    }
+  ],
+  "dd_right_cell": [],
+  "organic_cell": [
+    {
+      "position": 1,
+      "location": {
+        "x": 162,
+        "y": 1232
+      },
+      "size": {
+        "height": 83,
+        "width": 586
+      },
+      "parent_position": 6
+    },
+    {
+      "position": 2,
+      "location": {
+        "x": 162,
+        "y": 1406
+      },
+      "size": {
+        "height": 149,
+        "width": 586
+      },
+      "parent_position": 6
+    }
+  ],
+  "_meta": {
+    "trial": "p005-b2-t5",
+    "card_count": 13,
+    "organic_count": 8,
+    "widget_count": 1,
+    "widget_y_floor": 2493,
+    "dd_top_cell_count": 3,
+    "dd_right_cell_count": 0,
+    "organic_cell_count": 2,
+    "flags": [],
+    "params": {
+      "col_x": 162,
+      "col_w": 586,
+      "row_std_threshold": 3,
+      "gap_merge": 24,
+      "min_card_h": 50,
+      "ad_overlap_threshold": 0.5,
+      "composite_trigger_h": 320,
+      "composite_gap_merge": 12,
+      "composite_min_cell_h": 60
+    }
+  }
+}

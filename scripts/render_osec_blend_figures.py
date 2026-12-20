@@ -36,7 +36,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, "/Users/andyed/Documents/dev/muriel")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1].parent / "muriel"))
 
 from muriel.matplotlibrc_light import PARAMS, apply  # noqa: E402
 try:

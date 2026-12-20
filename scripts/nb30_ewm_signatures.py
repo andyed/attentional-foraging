@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "notebooks-v2"))
 from nb30_scroll_trajectory import compute_features_for_trial
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 FEATS = ROOT / "AdSERP/data/cursor-approach-features.json"
 REG = ROOT / "scripts/output/approach_threshold_sensitivity/regression_labels_cache.json"
 OUT = ROOT / "scripts/output/nb30_ablations/ewm_signatures.json"

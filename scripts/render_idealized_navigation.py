@@ -19,7 +19,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, FancyBboxPatch
 
-OUT = Path('/Users/andyed/Documents/dev/attentional-foraging/scripts/output/figures')
+OUT = (Path(__file__).resolve().parents[1] / "scripts/output/figures")
 
 # ---------------------------------------------------------------- palette
 BG = '#fafaf8'

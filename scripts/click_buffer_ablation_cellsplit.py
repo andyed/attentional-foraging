@@ -28,7 +28,7 @@ from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "AdSERP/data"
 CANON_PATH = DATA / "cursor-approach-features-organic-hybrid-buf500.json"
 CELLSPLIT_PATH = DATA / "cursor-approach-features-organic-hybrid-cellsplit-buf500.json"

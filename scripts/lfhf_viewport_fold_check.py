@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'AdSERP/data'
 OUT = ROOT / 'scripts/output/lfhf_viewport_fold_check'
 OUT.mkdir(parents=True, exist_ok=True)

@@ -26,7 +26,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path("/Users/andyed/Documents/dev/attentional-foraging")
+ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts/output/ablations/pai_preentry_probe.json"
 OUT_DIR = ROOT / "scripts/output/ablations"
 

@@ -38,7 +38,7 @@ import numpy as np
 from lightgbm import LGBMRanker
 from sklearn.metrics import ndcg_score
 
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 FEAT = ROOT / 'AdSERP/data/cursor-approach-features-typed.json'
 REG_CACHE = ROOT / 'scripts/output/approach_threshold_sensitivity/regression_labels_cache_typed.json'
 LFHF = ROOT / 'AdSERP/data/butterworth-lfhf-by-position-typed.json'

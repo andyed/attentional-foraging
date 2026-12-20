@@ -25,7 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np
 from scipy.stats import spearmanr
-ROOT = Path('/Users/andyed/Documents/dev/attentional-foraging')
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'notebooks-v2')); sys.path.insert(0, str(ROOT / 'scripts'))
 import data_loader as dl
 from data_loader import _RESULT_COL_X_MIN, _RESULT_COL_X_MAX
